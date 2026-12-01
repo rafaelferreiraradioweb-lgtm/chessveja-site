@@ -1,295 +1,1507 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laudo VIP - Chessveja</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f9; color: #333; padding: 20px; }
-        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        h1, h2, h3 { color: #2c3e50; }
-        
-        .top-nav { margin-bottom: 20px; }
-        .top-nav a { color: #2c3e50; text-decoration: none; font-weight: bold; font-size: 14px; }
-        .top-nav a:hover { text-decoration: underline; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CEXM Studio — Gerador de Portfólio Institucional & PDF</title>
+  <!-- Google Fonts: Inter & Cinzel for Chess Prestige -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- JSZip for extracting the 79 photos directly in the browser -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
-        .form-group { margin-bottom: 15px; }
-        label { font-weight: bold; display: block; margin-bottom: 5px; color: #2c3e50; }
-        
-        input[type="password"], input[type="text"], select { 
-            width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; box-sizing: border-box;
-        }
-        
-        button { background-color: #2c3e50; color: white; padding: 14px 20px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px; transition: 0.3s; }
-        button:hover:not(:disabled) { background-color: #1a252f; }
-        button:disabled { opacity: 0.65; cursor: not-allowed; }
-        
-        .btn-print { background-color: #2ecc71; margin-bottom: 10px; }
-        .btn-print:hover { background-color: #27ae60; }
-        
-        .btn-whatsapp { background-color: #25D366; display: block; text-align: center; text-decoration: none; color: white; padding: 14px 20px; border-radius: 5px; font-size: 16px; font-weight: bold; margin-top: 15px; transition: 0.3s; }
-        .btn-whatsapp:hover { background-color: #1ebe57; }
+  <style>
+    :root {
+      --cexm-navy: #0B1D3A;
+      --cexm-royal: #1E40AF;
+      --cexm-gold: #C9A227;
+      --cexm-gold-light: #F3E5AB;
+      --cexm-bg: #F8FAFC;
+    }
 
-        #laudo-area { margin-top: 30px; display: none; padding-top: 20px; border-top: 2px dashed #ccc; }
-        #cabecalho-pdf { display: none; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #2c3e50; padding-bottom: 10px; }
-        
-        #resultado-texto h3 { margin-top: 25px; border-bottom: 2px solid #d4af37; padding-bottom: 5px; color: #1a252f; }
-        #resultado-texto ul { padding-left: 20px; }
-        #resultado-texto li { margin-bottom: 8px; line-height: 1.5; }
-        
-        @media print {
-            body { background-color: white; padding: 0; }
-            .top-nav, #senha-section, #controls-section, button, .btn-whatsapp { display: none !important; }
-            .container { box-shadow: none; border: none; max-width: 100%; padding: 0; }
-            #cabecalho-pdf { display: block; }
-            #laudo-area { display: block; margin-top: 0; border: none; }
-            @page { margin: 2cm; }
-        }
-    </style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #E2E8F0;
+      color: #0F172A;
+    }
+
+    .font-display {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748B;
+    }
+
+    /* Editable Text Highlight on Hover */
+    [contenteditable="true"] {
+      outline: none;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      border-radius: 4px;
+    }
+    [contenteditable="true"]:hover {
+      background-color: rgba(201, 162, 39, 0.08);
+      box-shadow: 0 0 0 1px rgba(201, 162, 39, 0.35);
+    }
+    [contenteditable="true"]:focus {
+      background-color: rgba(30, 64, 175, 0.06);
+      box-shadow: 0 0 0 2px var(--cexm-royal);
+    }
+
+    /* A4 Document Sheet Simulation */
+    .a4-document {
+      width: 210mm;
+      max-width: 100%;
+      margin: 0 auto;
+      background: #FFFFFF;
+      box-shadow: 0 20px 50px rgba(11, 29, 58, 0.15);
+    }
+
+    .a4-cover {
+      min-height: 296mm;
+      background: linear-gradient(145deg, var(--cexm-navy) 0%, #112A54 55%, var(--cexm-royal) 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Subtle Chessboard Pattern Watermark */
+    .chess-pattern {
+      background-image: 
+        linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%), 
+        linear-gradient(-45deg, rgba(255,255,255,0.03) 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.03) 75%), 
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.03) 75%);
+      background-size: 40px 40px;
+      background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+    }
+
+    .section-header-bar {
+      border-left: 5px solid var(--cexm-gold);
+      background: linear-gradient(90deg, rgba(11, 29, 58, 0.05) 0%, transparent 100%);
+    }
+
+    .photo-card {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .avoid-break {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Zero-Crop / Full-Visibility Framing System */
+    .photo-frame-box {
+      background: linear-gradient(180deg, #F8FAFC 0%, #EEF2F7 100%);
+      border: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-img-full {
+      width: 100%;
+      height: auto;
+      max-height: 310px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .photo-img-top {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      object-position: center 12%;
+      display: block;
+    }
+
+    .portrait-img-full {
+      width: 100%;
+      height: auto;
+      max-height: 290px;
+      object-fit: contain;
+      background: #F8FAFC;
+      display: block;
+    }
+
+    .portrait-img-top {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center 8%;
+      display: block;
+    }
+
+    .cover-img-full {
+      width: 100%;
+      height: 155px;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 4px;
+      display: block;
+    }
+
+    .cover-img-top {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      object-position: center 12%;
+      display: block;
+    }
+
+    /* Print & PDF Generation Rules */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 10mm 12mm 10mm;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .a4-document {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+      }
+
+      .a4-cover {
+        min-height: 274mm !important;
+        height: 274mm !important;
+        page-break-after: always;
+        break-after: page;
+        border-radius: 0 !important;
+      }
+
+      .print-page-break {
+        page-break-before: always;
+        break-before: page;
+      }
+
+      [contenteditable="true"]:hover,
+      [contenteditable="true"]:focus {
+        background-color: transparent !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
-<div class="container">
-    <div class="top-nav">
-        <a href="index.html"><i class="fas fa-arrow-left"></i> Voltar para o site</a>
+  <!-- TOP CONTROL TOOLBAR (NO-PRINT) -->
+  <header class="no-print sticky top-0 z-50 bg-slate-900 text-white border-b border-slate-700 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- App Title & Status -->
+      <div class="flex items-center gap-3">
+        <a href="index.html" title="Voltar para o site Chessveja" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold transition">
+          <i data-lucide="arrow-left" class="w-4 h-4 text-amber-400"></i>
+          <span class="hidden md:inline">Voltar ao Site</span>
+        </a>
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg shadow-inner" style="background: var(--cexm-gold); color: var(--cexm-navy);">
+          ♞
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-base sm:text-lg tracking-tight">CEXM Portfólio Studio</h1>
+            <span id="photoCounterBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+              0 / 79 fotos carregadas
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Anexe o arquivo .ZIP ou as fotos soltas para preencher automaticamente e gerar o PDF</p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Upload ZIP or Photos -->
+        <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition shadow-md">
+          <i data-lucide="folder-archive" class="w-4 h-4"></i>
+          <span>Anexar .ZIP ou Fotos</span>
+          <input type="file" id="bulkUploadInput" accept=".zip,image/*" multiple class="hidden" />
+        </label>
+
+        <!-- Upload Logo -->
+        <label class="cursor-pointer inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs sm:text-sm font-medium transition">
+          <i data-lucide="shield" class="w-4 h-4 text-amber-400"></i>
+          <span>Logo CEXM</span>
+          <input type="file" id="logoUploadInput" accept="image/*" class="hidden" />
+        </label>
+
+        <!-- Print / Generate PDF -->
+        <button onclick="exportToPDF()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-xs sm:text-sm shadow-lg transition transform hover:scale-[1.02] cursor-pointer" style="background: var(--cexm-gold); color: var(--cexm-navy);">
+          <i data-lucide="file-down" class="w-4 h-4"></i>
+          <span>Gerar / Salvar PDF</span>
+        </button>
+      </div>
     </div>
 
-    <div id="senha-section">
-        <h2><i class="fas fa-lock"></i> Acesso Restrito - Diagnóstico VIP</h2>
-        <p>Área exclusiva para geração de laudos técnicos avançados.</p>
-        <input type="password" id="senha" placeholder="Digite a senha de acesso" onkeydown="if(event.key === 'Enter') verificarSenha()">
-        <button id="btn-entrar" onclick="verificarSenha()">Entrar</button>
-    </div>
+    <!-- Secondary Palette & Grid Customization Bar -->
+    <div class="bg-slate-800/90 border-t border-slate-700/80 px-4 py-2">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs">
+        <!-- Brand Color Pickers -->
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="text-slate-400 font-medium flex items-center gap-1.5">
+            <i data-lucide="palette" class="w-3.5 h-3.5 text-amber-400"></i>
+            Paleta da Marca:
+          </span>
+          <label class="flex items-center gap-1.5 cursor-pointer bg-slate-900/70 px-2 py-1 rounded-lg border border-slate-700">
+            <input type="color" id="colorNavy" value="#0B1D3A" class="w-4 h-4 rounded cursor-pointer border-0 bg-transparent" />
+            <span class="text-slate-300">Azul Marinho</span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer bg-slate-900/70 px-2 py-1 rounded-lg border border-slate-700">
+            <input type="color" id="colorRoyal" value="#1E40AF" class="w-4 h-4 rounded cursor-pointer border-0 bg-transparent" />
+            <span class="text-slate-300">Azul Royal</span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer bg-slate-900/70 px-2 py-1 rounded-lg border border-slate-700">
+            <input type="color" id="colorGold" value="#C9A227" class="w-4 h-4 rounded cursor-pointer border-0 bg-transparent" />
+            <span class="text-slate-300">Dourado</span>
+          </label>
+          <button id="extractLogoColorsBtn" onclick="extractColorsFromLogo()" class="hidden items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 border border-amber-500/40 font-medium transition cursor-pointer">
+            <i data-lucide="wand-2" class="w-3 h-3"></i>
+            Extrair cores da logo
+          </button>
+          <button onclick="resetDefaultColors()" class="text-slate-400 hover:text-white underline cursor-pointer">
+            Restaurar padrão
+          </button>
+        </div>
 
-    <div id="controls-section" style="display: none;">
-        <h2><i class="fas fa-chess-knight"></i> Diagnóstico IA do RafaelChessveja</h2>
-        <p>O sistema extrai as partidas e gera um dossiê técnico, Plano de Ação e comenta a melhor partida do aluno.</p>
-        
-        <div class="form-group">
-            <label for="plataforma">Fonte das Partidas:</label>
-            <select id="plataforma" onchange="atualizarInterface()">
-                <option value="lichess">Lichess (Últimas 20 partidas)</option>
-                <option value="chesscom">Chess.com (Últimas 20 partidas)</option>
-                <option value="estudo">Lichess (Link de Estudo Específico)</option>
+        <!-- Global Grid Density & Tips -->
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="framingModeBtn" onclick="toggleGlobalFramingMode()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 border border-emerald-500/40 font-semibold transition cursor-pointer">
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            <span id="framingModeLabel">Enquadramento: Foto Inteira (Sem Cortes)</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <span class="text-slate-400">Colunas:</span>
+            <select id="globalGridCols" onchange="updateGridColumns(this.value)" class="bg-slate-900 border border-slate-700 text-slate-200 rounded-lg px-2 py-1 text-xs focus:outline-none">
+              <option value="2">2 colunas (Fotos maiores)</option>
+              <option value="3" selected>3 colunas (Equilibrado)</option>
+              <option value="4">4 colunas (Compacto)</option>
             </select>
+          </div>
+          <span class="hidden lg:inline-flex items-center gap-1 text-slate-300">
+            <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-amber-400"></i>
+            Clique na foto para ajustar o foco
+          </span>
         </div>
-
-        <div class="form-group" id="group-nick">
-            <label id="label-nick" for="input-nick">Nickname do Jogador (Alvo da Análise):</label>
-            <input type="text" id="input-nick" placeholder="Ex: Hikaru, MagnusCarlsen...">
-        </div>
-
-        <div class="form-group" id="group-link" style="display: none;">
-            <label for="input-link">Link do Estudo no Lichess:</label>
-            <input type="text" id="input-link" placeholder="Ex: https://lichess.org/study/XXXXXXX">
-        </div>
-
-        <button id="btn-gerar" onclick="gerarDiagnostico()"><i class="fas fa-cogs"></i> Gerar Laudo Técnico</button>
-        <div id="status" style="margin-top:15px; font-weight:bold; color:#e74c3c; text-align: center;"></div>
+      </div>
     </div>
+  </header>
 
-    <div id="cabecalho-pdf">
-        <h1>CHESSVEJA - LAUDO TÉCNICO OFICIAL</h1>
-        <p><strong>Avaliador Chefe:</strong> Prof. Rafael Ferreira</p>
-        <p><em>Análise técnica estruturada por Inteligência Artificial.</em></p>
+  <!-- STATUS / NOTIFICATION TOAST -->
+  <div id="toastBanner" class="no-print hidden fixed bottom-5 right-5 z-50 max-w-md bg-slate-900 text-white border border-slate-700 rounded-2xl shadow-2xl p-4 flex items-start gap-3 transition-all">
+    <div id="toastIcon" class="p-2 rounded-xl bg-emerald-500/20 text-emerald-400 shrink-0">
+      <i data-lucide="check-circle" class="w-5 h-5"></i>
     </div>
+    <div class="flex-1 text-sm">
+      <p id="toastTitle" class="font-bold text-white">Arquivo processado!</p>
+      <p id="toastMessage" class="text-slate-300 text-xs mt-0.5">As imagens foram distribuídas nas respectivas seções.</p>
+    </div>
+    <button onclick="hideToast()" class="text-slate-400 hover:text-white cursor-pointer">
+      <i data-lucide="x" class="w-4 h-4"></i>
+    </button>
+  </div>
 
-    <div id="laudo-area">
-        <div id="resultado-texto"></div>
-        
-        <div style="margin-top: 40px; text-align: center;">
-            <button class="btn-print" onclick="window.print()"><i class="fas fa-print"></i> Imprimir Laudo em PDF</button>
-            <a href="https://api.whatsapp.com/send?phone=5582996535079&text=Ol%C3%A1%20Mestre%20Rafael!%20Acabei%20de%20ler%20meu%20diagn%C3%B3stico%20VIP%20e%20gostaria%20de%20agendar%20uma%20aula%20para%20corrigir%20meus%20erros." target="_blank" class="btn-whatsapp">
-                <i class="fab fa-whatsapp"></i> Agendar Aula com o Mestre
-            </a>
+  <!-- QUICK DROPZONE BANNER (NO-PRINT) -->
+  <div id="dropzoneHero" class="no-print max-w-5xl mx-auto w-full px-4 pt-6 pb-2">
+    <div id="dropArea" class="border-2 border-dashed border-slate-400 hover:border-blue-600 bg-white/80 backdrop-blur rounded-2xl p-5 text-center transition cursor-pointer shadow-sm">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background: rgba(11,29,58,0.08); color: var(--cexm-navy);">
+          <i data-lucide="upload-cloud" class="w-6 h-6"></i>
         </div>
+        <div class="text-left">
+          <h2 class="text-sm sm:text-base font-bold text-slate-800">Arraste seu arquivo <code class="px-1.5 py-0.5 bg-slate-200 rounded text-xs">imagens_portfolio_chessveja_2.zip</code> ou selecione as 79 fotos aqui</h2>
+          <p class="text-xs text-slate-600 mt-0.5">O sistema reconhece automaticamente as pastas (<code class="text-blue-700">01_Capa_e_Logos</code> até <code class="text-blue-700">18_Sobre_CEXM_Logos</code>) e encaixa cada foto no evento certo, sem links quebrados.</p>
+        </div>
+        <button type="button" onclick="document.getElementById('bulkUploadInput').click()" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold text-white shadow cursor-pointer" style="background: var(--cexm-navy);">
+          Selecionar Arquivo
+        </button>
+      </div>
     </div>
-</div>
+  </div>
 
-<script>
-    function atualizarInterface() {
-        const plataforma = document.getElementById('plataforma').value;
-        const groupLink = document.getElementById('group-link');
-        groupLink.style.display = plataforma === 'estudo' ? 'block' : 'none';
+  <!-- MAIN A4 PORTFOLIO DOCUMENT -->
+  <main class="flex-1 py-6 px-2 sm:px-6">
+    <div id="portfolioDocument" class="a4-document rounded-none sm:rounded-xl overflow-hidden">
+
+      <!-- ========================================================= -->
+      <!-- COVER PAGE (CAPA INSTITUCIONAL) -->
+      <!-- ========================================================= -->
+      <section class="a4-cover chess-pattern text-white p-8 sm:p-14">
+        <!-- Top Gold Accent Bar -->
+        <div class="flex items-center justify-between border-b border-white/15 pb-6">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase" style="background: var(--cexm-gold); color: var(--cexm-navy);">
+              Portfólio Institucional
+            </span>
+            <span class="text-xs text-slate-300 tracking-wider uppercase hidden sm:inline">Maceió • Alagoas • Brasil</span>
+          </div>
+          <div class="text-right text-xs text-slate-300 font-medium" contenteditable="true">
+            Edição Institucional • 2024 / 2025
+          </div>
+        </div>
+
+        <!-- Center Hero Branding -->
+        <div class="my-auto py-8 flex flex-col items-center text-center">
+          <!-- Logo Container -->
+          <div id="coverLogoWrapper" class="mb-7 relative group">
+            <div id="defaultLogoSvg" class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl p-4 flex flex-col items-center justify-center shadow-2xl border-2" style="background: rgba(255,255,255,0.06); border-color: var(--cexm-gold);">
+              <!-- Custom Chess Knight + Shield SVG -->
+              <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-lg">
+                <defs>
+                  <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FDE68A"/>
+                    <stop offset="50%" stop-color="#C9A227"/>
+                    <stop offset="100%" stop-color="#926F12"/>
+                  </linearGradient>
+                </defs>
+                <path d="M60 8 L104 24 V60 C104 88 84 106 60 114 C36 106 16 88 16 60 V24 L60 8 Z" fill="#0B1D3A" stroke="url(#goldGrad)" stroke-width="4"/>
+                <path d="M42 86 H78 L75 78 H45 L42 86 Z M46 75 H74 L70 58 C76 53 81 45 79 36 C77 29 70 25 63 25 L59 20 L55 26 C47 28 41 36 42 46 C43 51 47 54 52 55 L46 75 Z" fill="url(#goldGrad)"/>
+                <circle cx="54" cy="37" r="2.2" fill="#0B1D3A"/>
+              </svg>
+              <span class="font-display font-extrabold text-lg tracking-widest mt-1" style="color: var(--cexm-gold);">CEXM</span>
+            </div>
+            <img id="coverLogoImg" src="" alt="Logo CEXM" class="hidden max-h-44 max-w-xs object-contain rounded-2xl bg-white/95 p-3 shadow-2xl border-2" style="border-color: var(--cexm-gold);" />
+          </div>
+
+          <p class="text-xs sm:text-sm font-bold tracking-[0.25em] uppercase mb-3" style="color: var(--cexm-gold);" contenteditable="true">
+            CLUBE ESCOLA DE XADREZ DE MACEIÓ
+          </p>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight max-w-3xl" contenteditable="true">
+            PORTFÓLIO INSTITUCIONAL &amp; AULAS DE XADREZ
+          </h1>
+          <div class="w-24 h-1.5 rounded-full my-6" style="background: var(--cexm-gold);"></div>
+          <p class="text-base sm:text-xl text-slate-200 max-w-2xl font-light leading-relaxed" contenteditable="true">
+            Educação, Esporte, Inclusão e Formação Enxadrística em Alagoas
+          </p>
+
+          <!-- Cover Featured Photos (01_Capa_e_Logos) -->
+          <div id="gallery_01_capa" class="w-full max-w-3xl mt-8"></div>
+        </div>
+
+        <!-- Cover Footer -->
+        <div class="border-t border-white/15 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-300">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full" style="background: var(--cexm-gold);"></span>
+            <span contenteditable="true">Liderança: Rafael Ferreira • Parceria Institucional CEXM</span>
+          </div>
+          <div contenteditable="true">Filiado &amp; Atuante junto à FEXEAL / CBX</div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- BODY CONTENT PAGES -->
+      <!-- ========================================================= -->
+      <div class="p-6 sm:p-12 space-y-10 bg-white">
+
+        <!-- RUNNING INSTITUTIONAL HEADER -->
+        <div class="flex items-center justify-between border-b-2 pb-4" style="border-color: var(--cexm-navy);">
+          <div class="flex items-center gap-3">
+            <img id="miniHeaderLogo" src="" alt="CEXM" class="hidden h-9 w-auto object-contain" />
+            <div id="miniHeaderBadge" class="w-9 h-9 rounded-lg flex items-center justify-center font-display font-bold text-sm text-white" style="background: var(--cexm-navy);">
+              CEXM
+            </div>
+            <div>
+              <h2 class="text-sm font-extrabold uppercase tracking-wider" style="color: var(--cexm-navy);">Clube Escola de Xadrez de Maceió</h2>
+              <p class="text-xs text-slate-500">Portfólio Institucional • Projetos, Aulas, Arbitragem e Conquistas</p>
+            </div>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full" style="background: rgba(201,162,39,0.15); color: var(--cexm-navy);">
+            Maceió — AL
+          </span>
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- 1. SOBRE O CEXM -->
+        <!-- ======================================================= -->
+        <section class="space-y-4">
+          <div class="section-header-bar pl-4 py-2 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--cexm-gold);">01 • Identidade Institucional</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold" style="color: var(--cexm-navy);" contenteditable="true">SOBRE O CEXM</h2>
+            </div>
+            <button onclick="triggerSectionUpload('18_sobre')" class="no-print text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium inline-flex items-center gap-1 cursor-pointer">
+              <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> + Fotos
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
+            <div class="md:col-span-2 space-y-3 text-sm text-slate-700 leading-relaxed" contenteditable="true">
+              <p>
+                O <strong>Clube Escola de Xadrez de Maceió (CEXM)</strong> é uma iniciativa pioneira fundada com o propósito de difundir o xadrez como ferramenta educacional e esportiva. Sob a liderança de <strong>Rafael Ferreira</strong>, em parceria com <strong>Allan Gadelha</strong> (médico) e <strong>João Paulo Galvão</strong> (contador), o clube tem como missão proporcionar um ambiente acolhedor e estimulante para o aprendizado e a prática do xadrez.
+              </p>
+              <p>
+                Com <strong>mais de 20 anos de experiência</strong> do seu líder no ensino do xadrez em <strong>mais de 25 escolas</strong>, o CEXM destaca-se pela dedicação em potencializar as habilidades escolares e cognitivas dos alunos por meio deste jogo milenar. Além disso, estabelece parcerias com empresas e instituições de ensino públicas e particulares, acumulando vasta experiência na organização de torneios, palestras, oficinas, cursos e eventos voltados aos jogos de tabuleiro (xadrez e damas).
+              </p>
+            </div>
+
+            <!-- Info Box -->
+            <div class="rounded-2xl p-5 text-white shadow-md avoid-break" style="background: var(--cexm-navy);">
+              <div class="flex items-center gap-2 mb-3 pb-2 border-b border-white/15">
+                <i data-lucide="clock" class="w-4 h-4" style="color: var(--cexm-gold);"></i>
+                <h3 class="text-xs font-bold uppercase tracking-wider" style="color: var(--cexm-gold);">Funcionamento &amp; Atendimento</h3>
+              </div>
+              <p class="text-xs text-slate-200 leading-relaxed mb-4" contenteditable="true">
+                Aberto ao público para prática livre às <strong>terças, quintas e sábados</strong>, além de oferecer aulas individuais ou em grupo diariamente em horário comercial.
+              </p>
+              <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/15 text-center">
+                <div class="bg-white/10 rounded-xl p-2">
+                  <div class="text-lg font-extrabold" style="color: var(--cexm-gold);">+20</div>
+                  <div class="text-[10px] text-slate-300 uppercase">Anos de Ensino</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-2">
+                  <div class="text-lg font-extrabold" style="color: var(--cexm-gold);">+25</div>
+                  <div class="text-[10px] text-slate-300 uppercase">Escolas Atendidas</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gallery 18_Sobre_CEXM_Logos -->
+          <div id="gallery_18_sobre"></div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 2. CORPO TÉCNICO E PEDAGÓGICO -->
+        <!-- ======================================================= -->
+        <section class="space-y-5">
+          <div class="section-header-bar pl-4 py-2">
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--cexm-gold);">02 • Liderança &amp; Docência</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold" style="color: var(--cexm-navy);" contenteditable="true">CORPO TÉCNICO E PEDAGÓGICO</h2>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6">
+            <!-- Rafael Ferreira Card -->
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 shadow-sm avoid-break">
+              <div class="flex flex-col sm:flex-row gap-5 items-start">
+                <div class="w-full sm:w-52 shrink-0">
+                  <div id="gallery_02_rafael"></div>
+                  <button onclick="triggerSectionUpload('02_rafael')" class="no-print mt-2 w-full text-xs py-1.5 px-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-medium inline-flex items-center justify-center gap-1 cursor-pointer">
+                    <i data-lucide="camera" class="w-3.5 h-3.5"></i> Foto Rafael
+                  </button>
+                </div>
+                <div class="flex-1 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-lg sm:text-xl font-extrabold" style="color: var(--cexm-navy);" contenteditable="true">Rafael Ferreira</h3>
+                    <span class="text-xs font-bold px-3 py-1 rounded-full text-white" style="background: var(--cexm-royal);" contenteditable="true">
+                      Líder Institucional • Instrutor Certificado FEXEAL
+                    </span>
+                  </div>
+                  <p class="text-xs font-semibold uppercase tracking-wide" style="color: var(--cexm-gold);" contenteditable="true">
+                    Árbitro e Organizador de Eventos
+                  </p>
+                  <div class="text-sm text-slate-700 space-y-2 leading-relaxed pt-1" contenteditable="true">
+                    <p>
+                      Com vasta experiência como professor de xadrez em diversas instituições educacionais e projetos sociais, possui profundo conhecimento das estratégias e técnicas necessárias para ensinar o jogo de forma eficaz e envolvente. Sua trajetória profissional inclui passagens pela <strong>Secretaria de Educação de Alagoas</strong>, ministrando aulas em escolas municipais e estaduais, além de atuação em projetos sociais como o <strong>Lar das Meninas</strong>.
+                    </p>
+                    <p>
+                      Sua abordagem pedagógica é centrada no aluno, adaptando o ensino às necessidades individuais de cada estudante e incentivando o desenvolvimento do raciocínio lógico, concentração, tomada de decisões e resolução de problemas. Formado como instrutor de xadrez pela <strong>Federação de Xadrez do Estado de Alagoas (FEXEAL)</strong>, alia experiência no atendimento ao público e recursos digitais para tornar o aprendizado dinâmico, motivador e acessível a todas as idades e níveis de habilidade.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Graziela Garcia Card -->
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 shadow-sm avoid-break">
+              <div class="flex flex-col sm:flex-row gap-5 items-start">
+                <div class="w-full sm:w-52 shrink-0">
+                  <div id="gallery_03_graziela"></div>
+                  <button onclick="triggerSectionUpload('03_graziela')" class="no-print mt-2 w-full text-xs py-1.5 px-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-medium inline-flex items-center justify-center gap-1 cursor-pointer">
+                    <i data-lucide="camera" class="w-3.5 h-3.5"></i> Foto Graziela
+                  </button>
+                </div>
+                <div class="flex-1 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-lg sm:text-xl font-extrabold" style="color: var(--cexm-navy);" contenteditable="true">Graziela Lopes Pereira Garcia</h3>
+                    <span class="text-xs font-bold px-3 py-1 rounded-full text-white" style="background: var(--cexm-royal);" contenteditable="true">
+                      Instrutora Certificada pela FEXEAL
+                    </span>
+                  </div>
+                  <p class="text-xs font-semibold uppercase tracking-wide" style="color: var(--cexm-gold);" contenteditable="true">
+                    Pós-Graduada no Ensino da Matemática
+                  </p>
+                  <div class="text-sm text-slate-700 space-y-2 leading-relaxed pt-1" contenteditable="true">
+                    <p>
+                      Residente em Maceió (AL), possui formação sólida com graduação em Tecnologia em Gestão Financeira pela Faculdade de Tecnologia de Alagoas (FAT, 2008), <strong>Pós-Graduação no Ensino da Matemática</strong> e certificação como Instrutora de Xadrez pela <strong>Federação de Xadrez do Estado de Alagoas (FEXEAL)</strong>.
+                    </p>
+                    <p>
+                      Atuou como Professora de Xadrez na Escola Municipal Ronalço dos Anjos, em Pão de Açúcar (2020–2021), e na Escola Estadual Cecília Carnaúba pelo Projeto Mais Educação da SEMED (abril a novembro de 2010), conduzindo aulas de iniciação ao xadrez no Ensino Fundamental. Desde 2002, atua também como professora particular de xadrez e reforço escolar em diversas disciplinas, promovendo o desenvolvimento integral dos estudantes.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 3. PRINCIPAIS TÍTULOS E CONQUISTAS (2023) -->
+        <!-- ======================================================= -->
+        <section class="space-y-4 print-page-break">
+          <div class="section-header-bar pl-4 py-2 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--cexm-gold);">03 • Excelência Competitiva</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold" style="color: var(--cexm-navy);" contenteditable="true">PRINCIPAIS TÍTULOS E CONQUISTAS (2023)</h2>
+            </div>
+            <button onclick="triggerSectionUpload('06_titulos')" class="no-print text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium inline-flex items-center gap-1 cursor-pointer">
+              <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> + Fotos
+            </button>
+          </div>
+
+          <p class="text-sm text-slate-700" contenteditable="true">
+            A excelência técnica da liderança do CEXM reflete-se diretamente nos resultados competitivos alcançados em âmbito estadual, nacional e internacional no ano de 2023:
+          </p>
+
+          <div class="overflow-hidden rounded-xl border border-slate-200 shadow-sm avoid-break">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="text-white text-xs uppercase tracking-wider" style="background: var(--cexm-navy);">
+                  <th class="py-3 px-4 font-bold">Colocação</th>
+                  <th class="py-3 px-4 font-bold">Competição</th>
+                  <th class="py-3 px-4 font-bold">Federação</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200" contenteditable="true">
+                <tr class="bg-amber-50/40">
+                  <td class="py-2.5 px-4 font-bold" style="color: var(--cexm-navy);">🏆 Campeão (Invicto)</td>
+                  <td class="py-2.5 px-4 font-medium">Pan-Americano Paraolímpico de Xadrez Clássico 2023</td>
+                  <td class="py-2.5 px-4 text-slate-600 font-semibold">FEXEAL / CBXE</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-bold text-slate-800">🥈 Vice-Campeão</td>
+                  <td class="py-2.5 px-4 font-medium">Pan-Americano Absoluto de Xadrez Rápido 2023</td>
+                  <td class="py-2.5 px-4 text-slate-600 font-semibold">FEXEAL / CBXE</td>
+                </tr>
+                <tr class="bg-amber-50/40">
+                  <td class="py-2.5 px-4 font-bold" style="color: var(--cexm-navy);">🏆 Campeão</td>
+                  <td class="py-2.5 px-4 font-medium">Copa Brasil Paraolímpico de Xadrez Clássico 2023</td>
+                  <td class="py-2.5 px-4 text-slate-600 font-semibold">FEXEAL / CBXE</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-bold text-slate-800">🥉 3º Lugar Absoluto</td>
+                  <td class="py-2.5 px-4 font-medium">Copa do Brasil de Xadrez 2023</td>
+                  <td class="py-2.5 px-4 text-slate-600 font-semibold">CBXE</td>
+                </tr>
+                <tr class="bg-amber-50/40">
+                  <td class="py-2.5 px-4 font-bold" style="color: var(--cexm-navy);">🏆 Campeão (Invicto)</td>
+                  <td class="py-2.5 px-4 font-medium">Jogos Paraolímpicos do Estado de Alagoas 2023</td>
+                  <td class="py-2.5 px-4 text-slate-600 font-semibold">FEXEAL / SELAJ</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-bold" style="color: var(--cexm-navy);">🏆 Campeão (Invicto)</td>
+                  <td class="py-2.5 px-4 font-medium">Alagoano Absoluto de Duplas 2023</td>
+                  <td class="py-2.5 px-4 text-slate-600 font-semibold">FEXEAL</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Gallery 06_Principais_Titulos -->
+          <div id="gallery_06_titulos"></div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 4. EXPERIÊNCIAS PROFISSIONAIS MINISTRANDO AULAS -->
+        <!-- ======================================================= -->
+        <section class="space-y-4">
+          <div class="section-header-bar pl-4 py-2 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--cexm-gold);">04 • Trajetória Educacional</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold" style="color: var(--cexm-navy);" contenteditable="true">EXPERIÊNCIAS PROFISSIONAIS MINISTRANDO AULAS</h2>
+            </div>
+            <button onclick="triggerSectionUpload('04_05_escolas')" class="no-print text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium inline-flex items-center gap-1 cursor-pointer">
+              <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> + Fotos
+            </button>
+          </div>
+
+          <p class="text-sm text-slate-700" contenteditable="true">
+            Atuação consolidada em redes públicas (estadual e municipais), instituições federais, colégios particulares e projetos sociais de Alagoas:
+          </p>
+
+          <div class="overflow-hidden rounded-xl border border-slate-200 shadow-sm avoid-break">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="text-white text-xs uppercase tracking-wider" style="background: var(--cexm-navy);">
+                  <th class="py-2.5 px-4 font-bold">Instituição / Rede de Ensino</th>
+                  <th class="py-2.5 px-4 font-bold">Vínculo / Localidade</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-xs sm:text-sm" contenteditable="true">
+                <tr>
+                  <td class="py-2 px-4 font-semibold text-slate-800">Secretaria de Educação de Alagoas (SEDUC-AL)</td>
+                  <td class="py-2 px-4 text-slate-600">Professor de Xadrez</td>
+                </tr>
+                <tr class="bg-slate-50">
+                  <td class="py-2 px-4 font-semibold text-slate-800">CEFET-AL (atualmente IFAL)</td>
+                  <td class="py-2 px-4 text-slate-600">Ensino Técnico e Tecnológico – Alagoas</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 font-semibold text-slate-800">Complexo Educacional Humberto Mendes</td>
+                  <td class="py-2 px-4 text-slate-600">Rede Educacional – Alagoas</td>
+                </tr>
+                <tr class="bg-slate-50">
+                  <td class="py-2 px-4 font-semibold text-slate-800">Escola Municipal Cecília Carnaúba</td>
+                  <td class="py-2 px-4 text-slate-600">Rede Municipal / Projeto Mais Educação (SEMED)</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 font-semibold text-slate-800">Escola Estadual Gaspar de Mendonça</td>
+                  <td class="py-2 px-4 text-slate-600">Rede Estadual – Alagoas</td>
+                </tr>
+                <tr class="bg-slate-50">
+                  <td class="py-2 px-4 font-semibold text-slate-800">Escola Denisson Menezes</td>
+                  <td class="py-2 px-4 text-slate-600">Rede Educacional – Alagoas</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 font-semibold text-slate-800">Escola Estadual Aurelina Palmeira</td>
+                  <td class="py-2 px-4 text-slate-600">Rede Estadual – Alagoas</td>
+                </tr>
+                <tr class="bg-slate-50">
+                  <td class="py-2 px-4 font-semibold text-slate-800">Escola Estadual Onélia Campelo</td>
+                  <td class="py-2 px-4 text-slate-600">Rede Estadual – Alagoas</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 font-semibold text-slate-800">Escola Municipal Maria Araújo Lobo</td>
+                  <td class="py-2 px-4 text-slate-600">Marechal Deodoro / AL</td>
+                </tr>
+                <tr class="bg-slate-50">
+                  <td class="py-2 px-4 font-semibold text-slate-800">Rede Municipal de Ensino (incl. E.M. Ronalço dos Anjos)</td>
+                  <td class="py-2 px-4 text-slate-600">Prefeitura de Pão de Açúcar / AL</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 font-semibold text-slate-800">Colégio Santíssimo Sacramento</td>
+                  <td class="py-2 px-4 text-slate-600">Parceria Educacional (2024/2025) – Maceió / AL</td>
+                </tr>
+                <tr class="bg-slate-50">
+                  <td class="py-2 px-4 font-semibold text-slate-800">Projeto Social Lar das Meninas</td>
+                  <td class="py-2 px-4 text-slate-600">Atuação Social e Comunitária – Maceió / AL</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Gallery 04_Experiencias_Escolas_1 & 05_Experiencias_Escolas_2 -->
+          <div id="gallery_04_05_escolas"></div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 5. PROJETOS DESTACADOS E PARCERIAS -->
+        <!-- ======================================================= -->
+        <section class="space-y-6 print-page-break">
+          <div class="section-header-bar pl-4 py-2">
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--cexm-gold);">05 • Impacto Social &amp; Educacional</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold" style="color: var(--cexm-navy);" contenteditable="true">PROJETOS DESTACADOS E PARCERIAS</h2>
+          </div>
+
+          <!-- Project 1: SESC -->
+          <div class="rounded-2xl border border-slate-200 p-5 space-y-3 bg-white shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md" style="background: rgba(30,64,175,0.1); color: var(--cexm-royal);" contenteditable="true">
+                  Julho de 2024 • Maceió / AL
+                </span>
+                <h3 class="text-lg font-extrabold mt-1" style="color: var(--cexm-navy);" contenteditable="true">
+                  Sesc Saúde e Esportes nas Escolas
+                </h3>
+              </div>
+              <button onclick="triggerSectionUpload('08_sesc')" class="no-print text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium inline-flex items-center gap-1 cursor-pointer">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> + Fotos SESC
+              </button>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed" contenteditable="true">
+              Realizado durante quatro semanas nas modalidades xadrez e damas em <strong>seis escolas públicas de Maceió</strong>, atendendo <strong>mais de 100 crianças</strong> que aprenderam os fundamentos dos jogos de tabuleiro. As aulas foram ministradas pelo CEXM com sua equipe de cinco instrutores.
+            </p>
+            <div id="gallery_08_sesc"></div>
+          </div>
+
+          <!-- Project 2: Xadrez na Praça -->
+          <div class="rounded-2xl border border-slate-200 p-5 space-y-3 bg-white shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md" style="background: rgba(201,162,39,0.18); color: var(--cexm-navy);" contenteditable="true">
+                  4 de Janeiro a 8 de Agosto de 2023 • Maceió / AL
+                </span>
+                <h3 class="text-lg font-extrabold mt-1" style="color: var(--cexm-navy);" contenteditable="true">
+                  Xadrez na Praça do Santo Eduardo
+                </h3>
+              </div>
+              <button onclick="triggerSectionUpload('07_praca')" class="no-print text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium inline-flex items-center gap-1 cursor-pointer">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> + Fotos Praça
+              </button>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed" contenteditable="true">
+              Projeto comunitário realizado duas tardes por semana ao longo de sete meses na Praça do Santo Eduardo, atraindo grande público interessado em aprender e praticar xadrez gratuitamente. Organização conduzida por <strong>Rafael Ferreira</strong> e <strong>Graziela Garcia</strong>.
+            </p>
+            <div id="gallery_07_praca"></div>
+          </div>
+
+          <!-- Project 3: Colégio Santíssimo Sacramento -->
+          <div class="rounded-2xl border border-slate-200 p-5 space-y-3 bg-white shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md" style="background: rgba(30,64,175,0.1); color: var(--cexm-royal);" contenteditable="true">
+                  Parceria Educacional • 2024 / 2025 • Maceió / AL
+                </span>
+                <h3 class="text-lg font-extrabold mt-1" style="color: var(--cexm-navy);" contenteditable="true">
+                  Colégio Santíssimo Sacramento
+                </h3>
+              </div>
+              <button onclick="triggerSectionUpload('13_santissimo')" class="no-print text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium inline-flex items-center gap-1 cursor-pointer">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> + Fotos Colégio
+              </button>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed" contenteditable="true">
+              Programa regular de aulas de xadrez ministradas no Colégio Santíssimo Sacramento pela instrutora <strong>Graziela Garcia</strong>, integrando o jogo à formação cognitiva dos estudantes.
+            </p>
+            <div id="gallery_13_santissimo"></div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 6. TORNEIOS, OFICINAS, ARBITRAGEM E PALESTRAS -->
+        <!-- ======================================================= -->
+        <section class="space-y-6 print-page-break">
+          <div class="section-header-bar pl-4 py-2">
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--cexm-gold);">06 • Realizações &amp; Eventos Oficiais</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold" style="color: var(--cexm-navy);" contenteditable="true">TORNEIOS, OFICINAS, ARBITRAGEM E PALESTRAS</h2>
+          </div>
+
+          <!-- Event 1: Justiça Alagoana -->
+          <div class="rounded-2xl border border-slate-200 p-5 space-y-3 bg-slate-50/50">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-amber-700 uppercase">2024 • Poder Judiciário</span>
+                <h3 class="text-base sm:text-lg font-extrabold" style="color: var(--cexm-navy);" contenteditable="true">I Torneio de Xadrez da Justiça Alagoana</h3>
+              </div>
+              <button onclick="triggerSectionUpload('10_justica')" class="no-print text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-medium inline-flex items-center gap-1 cursor-pointer">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> + Fotos
+              </button>
+            </div>
+            <p class="text-sm text-slate-700" contenteditable="true">
+              Primeiro torneio do Judiciário alagoano, incluindo palestra sobre noções de regras e torneios. Promovido pelo Poder Judiciário de Alagoas com organização e arbitragem de <strong>Rafael Ferreira</strong> pelo CEXM.
+            </p>
+            <div id="gallery_10_justica"></div>
+          </div>
+
+          <!-- Event 2: JUFS UFAL -->
+          <div class="rounded-2xl border border-slate-200 p-5 space-y-3 bg-slate-50/50">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-amber-700 uppercase">2024 • UFAL (Instituto de Matemática)</span>
+                <h3 class="text-base sm:text-lg font-extrabold" style="color: var(--cexm-navy);" contenteditable="true">JUFS — Jogos das Universidades Federais</h3>
+              </div>
+              <button onclick="triggerSectionUpload('11_ufal')" class="no-print text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-medium inline-flex items-center gap-1 cursor-pointer">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> + Fotos
+              </button>
+            </div>
+            <p class="text-sm text-slate-700" contenteditable="true">
+              Competição sediada pela UFAL (Instituto de Matemática) reunindo <strong>40 jogadores</strong> de Alagoas, Sergipe e Pernambuco nas modalidades Equipes, Blitz e Clássico. Promoção de David Matheus e arbitragem de <strong>Rafael Ferreira</strong> pelo CEXM.
+            </p>
+            <div id="gallery_11_ufal"></div>
+          </div>
+
+          <!-- Event 3: Palestra Escola Adeílza Maria -->
+          <div class="rounded-2xl border border-slate-200 p-5 space-y-3 bg-slate-50/50">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-amber-700 uppercase">10 de Dezembro de 2023 • Ensino Médio</span>
+                <h3 class="text-base sm:text-lg font-extrabold" style="color: var(--cexm-navy);" contenteditable="true">Palestra na Escola Estadual Adeílza Maria</h3>
+              </div>
+              <button onclick="triggerSectionUpload('12_adeilza')" class="no-print text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-medium inline-flex items-center gap-1 cursor-pointer">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> + Fotos
+              </button>
+            </div>
+            <p class="text-sm text-slate-700" contenteditable="true">
+              Palestra sobre noções básicas de xadrez e regras de torneios ministrada por instrutor da FEXEAL para turmas do Ensino Médio.
+            </p>
+            <div id="gallery_12_adeilza"></div>
+          </div>
+
+          <!-- Event 4: I Xadrez Direito na OAB/AL -->
+          <div class="rounded-2xl border border-slate-200 p-5 space-y-3 bg-slate-50/50">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-amber-700 uppercase">28 e 29 de Outubro de 2023 • OAB/AL</span>
+                <h3 class="text-base sm:text-lg font-extrabold" style="color: var(--cexm-navy);" contenteditable="true">I Xadrez Direito na OAB/AL</h3>
+              </div>
+              <button onclick="triggerSectionUpload('09_oab')" class="no-print text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-medium inline-flex items-center gap-1 cursor-pointer">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> + Fotos
+              </button>
+            </div>
+            <p class="text-sm text-slate-700" contenteditable="true">
+              Primeiro torneio de xadrez com oficina e simultânea da advocacia alagoana (<strong>Pódio Geral:</strong> 1º David Matheus, 2º Richard Santos, 3º Bruno Pontes; <strong>Categoria Advogados:</strong> 1º Bruno Pontes, 2º Caio Victor, 3º Aurísio Cavalcante). Promoção da Caixa de Assistência de Alagoas, apoio da FEXEAL e organização do CEXM.
+            </p>
+            <div id="gallery_09_oab"></div>
+          </div>
+
+          <!-- Event 5: Torneio CEXM & Chessveja + Aulas -->
+          <div class="rounded-2xl border border-slate-200 p-5 space-y-3 bg-slate-50/50">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-amber-700 uppercase">Janeiro de 2023 • Sede CEXM &amp; Parceiros</span>
+                <h3 class="text-base sm:text-lg font-extrabold" style="color: var(--cexm-navy);" contenteditable="true">Torneio do CEXM &amp; Chessveja — Aulas e Eventos Internos</h3>
+              </div>
+              <button onclick="triggerSectionUpload('14_15_cexm')" class="no-print text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-medium inline-flex items-center gap-1 cursor-pointer">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> + Fotos
+              </button>
+            </div>
+            <p class="text-sm text-slate-700" contenteditable="true">
+              Torneio integrador promovido pelo Clube Escola de Xadrez de Maceió em parceria com o Chessveja, reunindo jogadores infantis, juvenis e adultos, além das atividades regulares de treinamento e torneios internos do clube.
+            </p>
+            <div id="gallery_14_15_cexm"></div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 7. FORMAÇÃO COMPETITIVA: ALUNOS EM EVENTOS -->
+        <!-- ======================================================= -->
+        <section class="space-y-6 print-page-break">
+          <div class="section-header-bar pl-4 py-2">
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--cexm-gold);">07 • Resultados Pedagógicos</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold" style="color: var(--cexm-navy);" contenteditable="true">FORMAÇÃO COMPETITIVA: ALUNOS EM EVENTOS</h2>
+          </div>
+
+          <p class="text-sm text-slate-700" contenteditable="true">
+            O trabalho pedagógico desenvolvido pelo CEXM também se traduz na participação ativa e na conquista de pódios por seus alunos em eventos escolares, estaduais e regionais:
+          </p>
+
+          <!-- Sub-event 1: Festival Escola Théo Brandão -->
+          <div class="rounded-2xl border border-slate-200 p-5 space-y-3 bg-white shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-amber-700 uppercase">9 de Agosto de 2023</span>
+                <h3 class="text-base sm:text-lg font-extrabold" style="color: var(--cexm-navy);" contenteditable="true">Festival Escola Théo Brandão</h3>
+              </div>
+              <button onclick="triggerSectionUpload('16_theo')" class="no-print text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium inline-flex items-center gap-1 cursor-pointer">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> + Fotos
+              </button>
+            </div>
+            <p class="text-sm text-slate-700" contenteditable="true">
+              Participação expressiva de estudantes em partidas formativas e competitivas, fortalecendo o espírito esportivo e o raciocínio estratégico desde a base escolar.
+            </p>
+            <div id="gallery_16_theo"></div>
+          </div>
+
+          <!-- Sub-event 2: Pódios de Alunos em 2024 -->
+          <div class="rounded-2xl border border-slate-200 p-5 space-y-3 bg-white shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-amber-700 uppercase">Temporada 2024 • Regional &amp; Estadual</span>
+                <h3 class="text-base sm:text-lg font-extrabold" style="color: var(--cexm-navy);" contenteditable="true">Pódios de Alunos em 2024 (FENEC, FENEJ, FENESEN &amp; Justiça Alagoana)</h3>
+              </div>
+              <button onclick="triggerSectionUpload('17_podios')" class="no-print text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium inline-flex items-center gap-1 cursor-pointer">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> + Fotos
+              </button>
+            </div>
+            <p class="text-sm text-slate-700" contenteditable="true">
+              Conquistas de medalhas e troféus no <strong>FENEC</strong> (Festival Nordeste da Criança), <strong>FENEJ</strong> (Festival Nordeste da Juventude) e <strong>FENESEN</strong> (Festival Nordeste Sênior), com apoio da CBX, além de destaques no <strong>1º Torneio de Xadrez da Justiça Alagoana</strong>.
+            </p>
+            <div id="gallery_17_podios"></div>
+          </div>
+        </section>
+
+        <!-- INSTITUTIONAL FOOTER -->
+        <footer class="pt-6 mt-8 border-t-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600 avoid-break" style="border-color: var(--cexm-navy);">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-white" style="background: var(--cexm-navy);">♞</div>
+            <div>
+              <p class="font-bold text-slate-900" contenteditable="true">CEXM — Clube Escola de Xadrez de Maceió</p>
+              <p contenteditable="true">Aulas • Treinamentos • Organização de Torneios • Arbitragem • Projetos Escolares</p>
+            </div>
+          </div>
+          <div class="text-center sm:text-right">
+            <p class="font-semibold" style="color: var(--cexm-navy);" contenteditable="true">Maceió — Alagoas</p>
+            <p contenteditable="true">Terças, Quintas e Sábados (Prática Livre) • Aulas Diárias</p>
+          </div>
+        </footer>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Hidden Single-Section File Input -->
+  <input type="file" id="sectionFileInput" accept="image/*" multiple class="hidden" />
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // State store for photos mapped by section key
+    const sectionKeys = [
+      '01_capa',
+      '02_rafael',
+      '03_graziela',
+      '04_05_escolas',
+      '06_titulos',
+      '07_praca',
+      '08_sesc',
+      '09_oab',
+      '10_justica',
+      '11_ufal',
+      '12_adeilza',
+      '13_santissimo',
+      '14_15_cexm',
+      '16_theo',
+      '17_podios',
+      '18_sobre'
+    ];
+
+    const galleries = {};
+    sectionKeys.forEach(k => galleries[k] = []);
+
+    let currentGridCols = 3;
+    let activeTargetSection = null;
+    // 'contain' = Foto Inteira 100% visível (sem cortes), 'top' = Preencher quadro com foco no topo
+    let globalFramingMode = 'contain';
+
+    // Folder/Filename Routing Map (matches the exact 18 folders from imagens_portfolio_chessveja_2.zip)
+    function resolveSectionFromPath(rawPath) {
+      const p = rawPath.toLowerCase();
+
+      // Specific folder prefixes first
+      if (p.includes('01_capa') || p.includes('pag01_')) return '01_capa';
+      if (p.includes('02_perfil_rafael') || p.includes('pag02_')) return '02_rafael';
+      if (p.includes('03_perfil_graziela') || p.includes('pag03_')) return '03_graziela';
+      if (p.includes('04_experiencias') || p.includes('05_experiencias') || p.includes('pag04_') || p.includes('pag05_')) return '04_05_escolas';
+      if (p.includes('06_principais_titulos') || p.includes('pag06_')) return '06_titulos';
+      if (p.includes('07_xadrez_na_praca') || p.includes('pag07_')) return '07_praca';
+      if (p.includes('08_sesc') || p.includes('pag08_')) return '08_sesc';
+      if (p.includes('09_oficina_xadrez') || p.includes('oab') || p.includes('pag09_')) return '09_oab';
+      if (p.includes('10_torneio_justica') || p.includes('pag10_')) return '10_justica';
+      if (p.includes('11_arbitragem_ufal') || p.includes('jufs') || p.includes('pag11_')) return '11_ufal';
+      if (p.includes('12_palestra_escola') || p.includes('adeilza') || p.includes('pag12_')) return '12_adeilza';
+      if (p.includes('13_colegio_santissimo') || p.includes('pag13_')) return '13_santissimo';
+      if (p.includes('14_cexm_torneios') || p.includes('15_cexm_torneios') || p.includes('pag14_') || p.includes('pag15_')) return '14_15_cexm';
+      if (p.includes('16_alunos_escola_theo') || p.includes('theo_brandao') || p.includes('pag16_')) return '16_theo';
+      if (p.includes('17_podios_alunos') || p.includes('pag17_')) return '17_podios';
+      if (p.includes('18_sobre_cexm') || p.includes('pag18_')) return '18_sobre';
+
+      // Default fallback
+      return '14_15_cexm';
     }
 
-    function limparPGNsParaEnvio(rawPgns) {
-        return rawPgns
-            .replace(/\{[^}]*\}/g, ' ')
-            .split('\n')
-            .filter(l => !l.trim().startsWith('[') || /^\[(White|Black|Result|Opening|ECO|Date|WhiteElo|BlackElo)\s/i.test(l.trim()))
-            .join('\n')
-            .replace(/[ \t]+/g, ' ')
-            .trim();
+    // Check if file is an official logo candidate to also populate the cover logo automatically
+    function checkAutoLogo(filename, dataUrl) {
+      const lower = filename.toLowerCase();
+      if (lower.includes('pag01_foto04') || lower.includes('pag18_foto02') || lower.includes('logo')) {
+        setOfficialLogo(dataUrl);
+      }
     }
 
-    async function verificarSenha() {
-        const senha = document.getElementById('senha').value.trim();
-        const botao = document.getElementById('btn-entrar');
+    function setOfficialLogo(dataUrl) {
+      const coverImg = document.getElementById('coverLogoImg');
+      const defaultSvg = document.getElementById('defaultLogoSvg');
+      const miniLogo = document.getElementById('miniHeaderLogo');
+      const miniBadge = document.getElementById('miniHeaderBadge');
+      const extractBtn = document.getElementById('extractLogoColorsBtn');
 
-        if (!senha) {
-            alert('Digite a senha antes de entrar.');
-            return;
-        }
-        
-        botao.disabled = true;
-        botao.innerText = "Verificando...";
-        
-        try {
-            const res = await fetch('/api/auth', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ senha: senha })
+      coverImg.src = dataUrl;
+      coverImg.classList.remove('hidden');
+      defaultSvg.classList.add('hidden');
+
+      miniLogo.src = dataUrl;
+      miniLogo.classList.remove('hidden');
+      miniBadge.classList.add('hidden');
+
+      extractBtn.classList.remove('hidden');
+      extractBtn.classList.add('inline-flex');
+    }
+
+    // Handle Bulk Upload (.zip or multiple images)
+    document.getElementById('bulkUploadInput').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      await processUploadedFiles(files);
+      e.target.value = '';
+    });
+
+    // Handle Logo Upload
+    document.getElementById('logoUploadInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        setOfficialLogo(ev.target.result);
+        showToast('Logomarca atualizada!', 'Você também pode clicar em "Extrair cores da logo" na barra superior.');
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    // Drag & Drop support on the dropzone
+    const dropArea = document.getElementById('dropArea');
+    ['dragenter', 'dragover'].forEach(evtName => {
+      dropArea.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        dropArea.classList.add('border-blue-600', 'bg-blue-50/70');
+      });
+    });
+    ['dragleave', 'drop'].forEach(evtName => {
+      dropArea.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        dropArea.classList.remove('border-blue-600', 'bg-blue-50/70');
+      });
+    });
+    dropArea.addEventListener('drop', async (e) => {
+      const files = Array.from(e.dataTransfer.files || []);
+      if (files.length) {
+        await processUploadedFiles(files);
+      }
+    });
+
+    // Process ZIP or Loose Image Files
+    async function processUploadedFiles(files) {
+      let addedCount = 0;
+
+      for (const file of files) {
+        if (file.name.toLowerCase().endsWith('.zip')) {
+          try {
+            showToast('Extraindo arquivo ZIP...', 'Lendo pastas e organizando as fotos por evento...');
+            const zip = await JSZip.loadAsync(file);
+            const entries = Object.keys(zip.files).sort();
+
+            for (const entryName of entries) {
+              const zipEntry = zip.files[entryName];
+              if (zipEntry.dir) continue;
+              // Ignore macOS hidden metadata files
+              if (entryName.includes('__MACOSX') || entryName.split('/').pop().startsWith('.')) continue;
+
+              if (/\.(jpe?g|png|webp|gif)$/i.test(entryName)) {
+                const blob = await zipEntry.async('blob');
+                const mimeType = entryName.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
+                const typedBlob = new Blob([blob], { type: mimeType });
+                const dataUrl = await blobToDataURL(typedBlob);
+
+                const section = resolveSectionFromPath(entryName);
+                const cleanName = entryName.split('/').pop();
+
+                // Avoid exact duplicate filenames in the same section
+                if (!galleries[section].some(item => item.name === cleanName)) {
+                  galleries[section].push({
+                    id: crypto.randomUUID(),
+                    name: cleanName,
+                    src: dataUrl,
+                    fitMode: null, // null = follow globalFramingMode ('contain' by default)
+                    posY: 12       // vertical focus % when in 'top' crop mode
+                  });
+                  addedCount++;
+                }
+
+                checkAutoLogo(cleanName, dataUrl);
+              }
+            }
+          } catch (err) {
+            console.error(err);
+            showToast('Erro ao ler ZIP', 'Verifique se o arquivo .zip não está corrompido.', true);
+          }
+        } else if (file.type.startsWith('image/')) {
+          const dataUrl = await blobToDataURL(file);
+          const pathHint = file.webkitRelativePath || file.name;
+          const section = resolveSectionFromPath(pathHint);
+          if (!galleries[section].some(item => item.name === file.name)) {
+            galleries[section].push({
+              id: crypto.randomUUID(),
+              name: file.name,
+              src: dataUrl,
+              fitMode: null,
+              posY: 12
             });
-            
-            const rawText = await res.text();
-            let data;
-            try {
-                data = JSON.parse(rawText);
-            } catch (e) {
-                throw new Error(`Resposta inesperada do servidor (HTTP ${res.status}). Verifique o arquivo api/auth.js.`);
-            }
-            
-            if (res.ok && data.success) {
-                document.getElementById('senha-section').style.display = 'none';
-                document.getElementById('controls-section').style.display = 'block';
-                window.senhaAutenticada = senha; 
-            } else {
-                alert(data.error || 'Senha incorreta!');
-            }
-        } catch (error) {
-            alert(error.message || 'Erro de conexão com o servidor.');
-        } finally {
-            botao.disabled = false;
-            botao.innerText = "Entrar";
+            addedCount++;
+          }
+          checkAutoLogo(file.name, dataUrl);
         }
+      }
+
+      renderAllGalleries();
+      updatePhotoCounter();
+
+      if (addedCount > 0) {
+        showToast(
+          `${addedCount} foto(s) importada(s) com sucesso!`,
+          'Todas as imagens foram carregadas em modo Foto Inteira (100% visível, sem cortar cabeças).'
+        );
+      }
     }
 
-    async function gerarDiagnostico() {
-        const nick = document.getElementById('input-nick').value.trim();
-        const plataforma = document.getElementById('plataforma').value;
-        const linkEstudo = document.getElementById('input-link').value.trim();
-        const statusDiv = document.getElementById('status');
-        const laudoArea = document.getElementById('laudo-area');
-        const resultadoTexto = document.getElementById('resultado-texto');
-        const btnGerar = document.getElementById('btn-gerar');
-
-        if (!nick) {
-            statusDiv.style.color = "#e74c3c";
-            statusDiv.innerText = "Por favor, digite o Nickname do jogador alvo da análise.";
-            return;
-        }
-
-        if (plataforma === 'estudo' && !linkEstudo) {
-            statusDiv.style.color = "#e74c3c";
-            statusDiv.innerText = "Por favor, cole o Link do Estudo do Lichess.";
-            return;
-        }
-
-        btnGerar.disabled = true;
-        statusDiv.style.color = "#2c3e50";
-        statusDiv.innerText = "1/2: Extraindo as partidas da base de dados... 🎣";
-        laudoArea.style.display = 'none';
-
-        try {
-            let pgns = "";
-
-            if (plataforma === 'lichess') {
-                const res = await fetch(`https://lichess.org/api/games/user/${nick}?max=20&perfType=rapid,blitz`);
-                if (!res.ok) throw new Error("Nick não encontrado ou sem partidas recentes no Lichess.");
-                pgns = await res.text();
-            } 
-            else if (plataforma === 'chesscom') {
-                const archiveRes = await fetch(`https://api.chess.com/pub/player/${nick.toLowerCase()}/games/archives`);
-                if (!archiveRes.ok) throw new Error("Nick não encontrado no Chess.com.");
-                const archivesData = await archiveRes.json();
-                const archives = archivesData.archives;
-                
-                if (!archives || archives.length === 0) {
-                    throw new Error("Jogador sem histórico no Chess.com.");
-                }
-
-                let pgnsArray = [];
-                for (let i = archives.length - 1; i >= 0 && pgnsArray.length < 20; i--) {
-                    const monthRes = await fetch(archives[i]);
-                    const monthData = await monthRes.json();
-                    const games = (monthData.games || []).filter(g => g.pgn);
-                    
-                    for (let j = games.length - 1; j >= 0 && pgnsArray.length < 20; j--) {
-                        pgnsArray.push(games[j].pgn);
-                    }
-                }
-                pgns = pgnsArray.join("\n\n");
-            }
-            else if (plataforma === 'estudo') {
-                const regexEstudo = /study\/([a-zA-Z0-9]+)/;
-                const match = linkEstudo.match(regexEstudo);
-                
-                if (!match) {
-                    throw new Error("Link inválido. Use o formato https://lichess.org/study/ABC123xy");
-                }
-                
-                const idEstudo = match[1];
-                const res = await fetch(`https://lichess.org/api/study/${idEstudo}.pgn`);
-                if (!res.ok) throw new Error("Não foi possível acessar o estudo. Verifique se ele é público.");
-                pgns = await res.text();
-            }
-
-            if (!pgns || pgns.trim() === "") {
-                statusDiv.style.color = "#e74c3c";
-                statusDiv.innerText = "Nenhuma partida válida foi encontrada para análise.";
-                return;
-            }
-
-            const pgnsLimpos = limparPGNsParaEnvio(pgns);
-
-            statusDiv.innerText = "2/2: Inteligência Artificial avaliando performance e redigindo o Laudo... ⏳";
-
-            const instrucaoIA = `O jogador alvo exclusivo desta análise é: "${nick}". 
-Analise as partidas fornecidas. OBRIGATÓRIO estruturar o laudo em exatamente 4 seções, usando títulos h3 HTML: 
-<h3>1. Pontos Fortes</h3> (Destaque os acertos do jogador alvo)
-<h3>2. Principais Fraquezas</h3> (Identifique os padrões de erro)
-<h3>3. Plano de Ação</h3> (Sugira exercícios táticos/estratégicos baseados nos erros)
-<h3>4. Partida Destaque Comentada</h3> (Identifique no PGN a partida onde o jogador alvo obteve a maior performance/precisão. Mostre os lances principais dessa partida com comentários analíticos lance a lance).`;
-
-            const apiRes = await fetch('/api/diagnose', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ 
-                    pgns: pgnsLimpos, 
-                    nick: nick,
-                    plataforma: plataforma,
-                    instructions: instrucaoIA,
-                    senhaAutenticacao: window.senhaAutenticada
-                })
-            });
-
-            const rawText = await apiRes.text();
-            let data;
-            try {
-                data = JSON.parse(rawText);
-            } catch (e) {
-                throw new Error(`Servidor demorou ou retornou resposta inválida (HTTP ${apiRes.status}).`);
-            }
-            
-            if (apiRes.ok && data.analysis) {
-                resultadoTexto.innerHTML = data.analysis;
-                statusDiv.style.color = "#27ae60";
-                statusDiv.innerText = "Laudo VIP e Partida Destaque gerados com sucesso!";
-                laudoArea.style.display = 'block';
-            } else {
-                throw new Error(data.error || "Erro desconhecido ao gerar laudo com a IA.");
-            }
-
-        } catch (error) {
-            statusDiv.style.color = "#e74c3c";
-            statusDiv.innerText = "Erro: " + error.message;
-        } finally {
-            btnGerar.disabled = false;
-        }
+    function blobToDataURL(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
     }
-</script>
 
+    // Manual Section Upload
+    function triggerSectionUpload(sectionKey) {
+      activeTargetSection = sectionKey;
+      document.getElementById('sectionFileInput').click();
+    }
+
+    document.getElementById('sectionFileInput').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length || !activeTargetSection) return;
+
+      for (const file of files) {
+        if (file.type.startsWith('image/')) {
+          const dataUrl = await blobToDataURL(file);
+          galleries[activeTargetSection].push({
+            id: crypto.randomUUID(),
+            name: file.name,
+            src: dataUrl,
+            fitMode: null,
+            posY: 12
+          });
+        }
+      }
+
+      renderAllGalleries();
+      updatePhotoCounter();
+      showToast('Fotos adicionadas!', `${files.length} imagem(ns) inserida(s) na seção.`);
+      e.target.value = '';
+    });
+
+    function toggleGlobalFramingMode() {
+      globalFramingMode = globalFramingMode === 'contain' ? 'top' : 'contain';
+      // Reset per-photo overrides so the global toggle updates the entire document consistently
+      sectionKeys.forEach(k => {
+        galleries[k].forEach(p => {
+          p.fitMode = null;
+        });
+      });
+
+      const btn = document.getElementById('framingModeBtn');
+      const label = document.getElementById('framingModeLabel');
+      if (globalFramingMode === 'contain') {
+        label.textContent = 'Enquadramento: Foto Inteira (Sem Cortes)';
+        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 border border-emerald-500/40 font-semibold transition cursor-pointer';
+        showToast('Modo Foto Inteira ativado', 'Todas as fotos são exibidas 100% inteiras, sem cortar nenhuma borda ou cabeça.');
+      } else {
+        label.textContent = 'Enquadramento: Preencher Quadro (Topo)';
+        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 border border-amber-500/40 font-semibold transition cursor-pointer';
+        showToast('Modo Preencher Quadro (Topo)', 'As fotos preenchem o quadro alinhadas pelo topo. Clique em qualquer foto para ajustar.');
+      }
+      renderAllGalleries();
+    }
+
+    function togglePhotoFit(sectionKey, photoId) {
+      const photo = galleries[sectionKey].find(p => p.id === photoId);
+      if (!photo) return;
+      const effectiveMode = photo.fitMode || globalFramingMode;
+      photo.fitMode = effectiveMode === 'contain' ? 'top' : 'contain';
+      renderAllGalleries();
+    }
+
+    function nudgePhotoVertical(sectionKey, photoId, deltaY) {
+      const photo = galleries[sectionKey].find(p => p.id === photoId);
+      if (!photo) return;
+      photo.fitMode = 'top';
+      const currentY = typeof photo.posY === 'number' ? photo.posY : 12;
+      photo.posY = Math.max(0, Math.min(100, currentY + deltaY));
+      renderAllGalleries();
+    }
+
+    function removePhoto(sectionKey, photoId) {
+      galleries[sectionKey] = galleries[sectionKey].filter(p => p.id !== photoId);
+      renderAllGalleries();
+      updatePhotoCounter();
+    }
+
+    function movePhoto(sectionKey, index, direction) {
+      const arr = galleries[sectionKey];
+      const newIndex = index + direction;
+      if (newIndex < 0 || newIndex >= arr.length) return;
+      const temp = arr[index];
+      arr[index] = arr[newIndex];
+      arr[newIndex] = temp;
+      renderAllGalleries();
+    }
+
+    // Render all photo galleries cleanly
+    function renderAllGalleries() {
+      sectionKeys.forEach(key => {
+        const container = document.getElementById(`gallery_${key}`);
+        if (!container) return;
+
+        const photos = galleries[key];
+
+        // Special layout for single profile portraits (Rafael & Graziela)
+        if (key === '02_rafael' || key === '03_graziela') {
+          if (photos.length === 0) {
+            container.innerHTML = `
+              <div onclick="triggerSectionUpload('${key}')" class="no-print aspect-[3/4] rounded-xl border-2 border-dashed border-slate-300 bg-white flex flex-col items-center justify-center p-3 text-center cursor-pointer hover:border-blue-500 transition">
+                <span class="text-2xl mb-1">👤</span>
+                <span class="text-[11px] font-medium text-slate-500">Sem foto ainda</span>
+              </div>
+            `;
+          } else {
+            const p = photos[0];
+            const effectiveFit = p.fitMode || globalFramingMode;
+            const posY = typeof p.posY === 'number' ? p.posY : 8;
+            const imgClass = effectiveFit === 'contain' ? 'portrait-img-full' : 'portrait-img-top';
+            const imgStyle = effectiveFit === 'top' ? `object-position: center ${posY}%;` : '';
+
+            container.innerHTML = `
+              <div class="relative group rounded-xl overflow-hidden border-2 shadow-sm bg-slate-50" style="border-color: var(--cexm-gold);">
+                <img src="${p.src}" alt="${p.name}" onclick="togglePhotoFit('${key}', '${p.id}')" title="Clique para alternar entre Foto Inteira e Foco no Topo" class="${imgClass} cursor-pointer" style="${imgStyle}" />
+                <div class="no-print opacity-0 group-hover:opacity-100 absolute inset-x-0 top-0 p-1.5 bg-gradient-to-b from-black/75 to-transparent flex items-center justify-between gap-1 transition">
+                  <button onclick="togglePhotoFit('${key}', '${p.id}')" title="Alternar Foto Inteira / Preencher Topo" class="px-1.5 py-0.5 rounded bg-white/95 text-slate-900 text-[10px] font-bold hover:bg-white cursor-pointer">
+                    ${effectiveFit === 'contain' ? '⤢ Preencher' : '⊡ Inteira'}
+                  </button>
+                  <div class="flex items-center gap-1">
+                    ${effectiveFit === 'top' ? `
+                      <button onclick="nudgePhotoVertical('${key}', '${p.id}', -8)" title="Subir enquadramento (mostrar mais topo/cabeça)" class="w-5 h-5 rounded bg-white/95 text-slate-900 text-[10px] font-bold hover:bg-white cursor-pointer">↑</button>
+                      <button onclick="nudgePhotoVertical('${key}', '${p.id}', 8)" title="Descer enquadramento" class="w-5 h-5 rounded bg-white/95 text-slate-900 text-[10px] font-bold hover:bg-white cursor-pointer">↓</button>
+                    ` : ''}
+                    <button onclick="removePhoto('${key}', '${p.id}')" title="Remover foto" class="w-5 h-5 rounded bg-red-600 text-white flex items-center justify-center text-[10px] font-bold shadow cursor-pointer">✕</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+          return;
+        }
+
+        // Cover gallery (01_capa)
+        if (key === '01_capa') {
+          if (photos.length === 0) {
+            container.innerHTML = '';
+            return;
+          }
+          // Filter out the main logo file if already displayed in the hero logo box
+          const coverPhotos = photos.filter(p => !p.name.toLowerCase().includes('pag01_foto04'));
+          if (coverPhotos.length === 0) {
+            container.innerHTML = '';
+            return;
+          }
+          container.innerHTML = `
+            <div class="grid grid-cols-3 gap-3">
+              ${coverPhotos.map(p => {
+                const effectiveFit = p.fitMode || globalFramingMode;
+                const posY = typeof p.posY === 'number' ? p.posY : 12;
+                const imgClass = effectiveFit === 'contain' ? 'cover-img-full' : 'cover-img-top';
+                const imgStyle = effectiveFit === 'top' ? `object-position: center ${posY}%;` : '';
+                return `
+                  <div class="relative group rounded-xl overflow-hidden border-2 shadow-lg bg-white/95" style="border-color: var(--cexm-gold);">
+                    <img src="${p.src}" alt="${p.name}" onclick="togglePhotoFit('${key}', '${p.id}')" title="Clique para alternar Foto Inteira / Preencher Topo" class="${imgClass} cursor-pointer" style="${imgStyle}" />
+                    <div class="no-print opacity-0 group-hover:opacity-100 absolute inset-x-0 top-0 p-1.5 bg-gradient-to-b from-black/75 to-transparent flex items-center justify-between transition">
+                      <button onclick="togglePhotoFit('${key}', '${p.id}')" class="px-1.5 py-0.5 rounded bg-white/95 text-slate-900 text-[10px] font-bold cursor-pointer">
+                        ${effectiveFit === 'contain' ? '⤢ Preencher' : '⊡ Inteira'}
+                      </button>
+                      <button onclick="removePhoto('${key}', '${p.id}')" class="w-5 h-5 rounded bg-red-600 text-white text-[10px] font-bold flex items-center justify-center shadow cursor-pointer">✕</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+          return;
+        }
+
+        // Standard Event Galleries
+        if (photos.length === 0) {
+          container.innerHTML = `
+            <div class="no-print rounded-xl border border-dashed border-slate-300 bg-slate-50/60 py-3 px-4 text-center text-xs text-slate-400">
+              Nenhuma foto vinculada a esta seção ainda.
+            </div>
+          `;
+          return;
+        }
+
+        // Choose responsive grid columns
+        let gridClass = 'grid-cols-2 sm:grid-cols-3';
+        if (currentGridCols === 2 || photos.length === 2) gridClass = 'grid-cols-2';
+        if (currentGridCols === 4 && photos.length >= 4) gridClass = 'grid-cols-2 sm:grid-cols-4';
+
+        container.innerHTML = `
+          <div class="grid ${gridClass} gap-3 pt-2 items-center">
+            ${photos.map((p, idx) => {
+              const effectiveFit = p.fitMode || globalFramingMode;
+              const posY = typeof p.posY === 'number' ? p.posY : 12;
+              const imgClass = effectiveFit === 'contain' ? 'photo-img-full' : 'photo-img-top';
+              const imgStyle = effectiveFit === 'top' ? `object-position: center ${posY}%;` : '';
+
+              return `
+                <div class="photo-card photo-frame-box relative group rounded-xl shadow-xs">
+                  <img src="${p.src}" alt="${p.name}" onclick="togglePhotoFit('${key}', '${p.id}')" title="Clique para alternar entre Foto Inteira (sem cortes) e Preencher Quadro" class="${imgClass} cursor-pointer" style="${imgStyle}" />
+                  <div class="no-print opacity-0 group-hover:opacity-100 absolute inset-x-0 top-0 p-1.5 bg-gradient-to-b from-black/75 to-transparent flex items-center justify-between gap-1 transition">
+                    <div class="flex items-center gap-1">
+                      ${idx > 0 ? `<button onclick="movePhoto('${key}', ${idx}, -1)" title="Mover para esquerda" class="w-5 h-5 rounded bg-white/95 text-slate-900 text-[10px] font-bold hover:bg-white cursor-pointer">←</button>` : ''}
+                      ${idx < photos.length - 1 ? `<button onclick="movePhoto('${key}', ${idx}, 1)" title="Mover para direita" class="w-5 h-5 rounded bg-white/95 text-slate-900 text-[10px] font-bold hover:bg-white cursor-pointer">→</button>` : ''}
+                      <button onclick="togglePhotoFit('${key}', '${p.id}')" title="Alternar Foto Inteira / Preencher Topo" class="px-1.5 py-0.5 rounded bg-white/95 text-slate-900 text-[10px] font-bold hover:bg-white cursor-pointer">
+                        ${effectiveFit === 'contain' ? '⤢ Preencher' : '⊡ Inteira'}
+                      </button>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      ${effectiveFit === 'top' ? `
+                        <button onclick="nudgePhotoVertical('${key}', '${p.id}', -8)" title="Subir foco (mostrar mais cabeça)" class="w-5 h-5 rounded bg-white/95 text-slate-900 text-[10px] font-bold hover:bg-white cursor-pointer">↑</button>
+                        <button onclick="nudgePhotoVertical('${key}', '${p.id}', 8)" title="Descer foco" class="w-5 h-5 rounded bg-white/95 text-slate-900 text-[10px] font-bold hover:bg-white cursor-pointer">↓</button>
+                      ` : ''}
+                      <button onclick="removePhoto('${key}', '${p.id}')" title="Remover foto" class="w-5 h-5 rounded bg-red-600 text-white text-[10px] font-bold hover:bg-red-500 cursor-pointer">✕</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      });
+    }
+
+    function updatePhotoCounter() {
+      const total = sectionKeys.reduce((acc, k) => acc + galleries[k].length, 0);
+      const badge = document.getElementById('photoCounterBadge');
+      badge.textContent = `${total} / 79 fotos carregadas`;
+      if (total >= 79) {
+        badge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+      } else if (total > 0) {
+        badge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30';
+      }
+    }
+
+    function updateGridColumns(val) {
+      currentGridCols = parseInt(val, 10) || 3;
+      renderAllGalleries();
+    }
+
+    // Color Palette Customization
+    const colorNavyInput = document.getElementById('colorNavy');
+    const colorRoyalInput = document.getElementById('colorRoyal');
+    const colorGoldInput = document.getElementById('colorGold');
+
+    function applyPalette(navy, royal, gold) {
+      document.documentElement.style.setProperty('--cexm-navy', navy);
+      document.documentElement.style.setProperty('--cexm-royal', royal);
+      document.documentElement.style.setProperty('--cexm-gold', gold);
+      colorNavyInput.value = navy;
+      colorRoyalInput.value = royal;
+      colorGoldInput.value = gold;
+    }
+
+    colorNavyInput.addEventListener('input', (e) => document.documentElement.style.setProperty('--cexm-navy', e.target.value));
+    colorRoyalInput.addEventListener('input', (e) => document.documentElement.style.setProperty('--cexm-royal', e.target.value));
+    colorGoldInput.addEventListener('input', (e) => document.documentElement.style.setProperty('--cexm-gold', e.target.value));
+
+    function resetDefaultColors() {
+      applyPalette('#0B1D3A', '#1E40AF', '#C9A227');
+      showToast('Paleta restaurada', 'Cores institucionais padrão aplicadas.');
+    }
+
+    // Extract Dominant Brand Colors from Uploaded Logo using Canvas
+    function extractColorsFromLogo() {
+      const img = document.getElementById('coverLogoImg');
+      if (!img || !img.src) return;
+
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = 100;
+      canvas.height = 100;
+      ctx.drawImage(img, 0, 0, 100, 100);
+
+      const data = ctx.getImageData(0, 0, 100, 100).data;
+      let darkColor = { r: 11, g: 29, b: 58, score: 0 };
+      let midColor = { r: 30, g: 64, b: 175, score: 0 };
+      let warmAccent = { r: 201, g: 162, b: 39, score: 0 };
+
+      for (let i = 0; i < data.length; i += 16) {
+        const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+        if (a < 180) continue;
+        // Skip near-white and near-black
+        const brightness = (r + g + b) / 3;
+        if (brightness > 235 || brightness < 20) continue;
+
+        const saturation = Math.max(r, g, b) - Math.min(r, g, b);
+        if (saturation < 25) continue;
+
+        // Detect warm gold/yellow/amber tones
+        if (r > b + 35 && g > b + 15) {
+          const score = saturation * 1.5;
+          if (score > warmAccent.score) {
+            warmAccent = { r, g, b, score };
+          }
+        } else if (brightness < 110) {
+          const score = saturation + (120 - brightness);
+          if (score > darkColor.score) {
+            darkColor = { r, g, b, score };
+          }
+        } else {
+          const score = saturation;
+          if (score > midColor.score) {
+            midColor = { r, g, b, score };
+          }
+        }
+      }
+
+      const toHex = ({ r, g, b }) => '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
+      applyPalette(toHex(darkColor), toHex(midColor), toHex(warmAccent));
+      showToast('Cores extraídas da logomarca!', 'A paleta do portfólio foi sincronizada automaticamente com a sua logo.');
+    }
+
+    // Export / Print to PDF
+    function exportToPDF() {
+      showToast('Preparando PDF em alta resolução...', 'Na janela de impressão, selecione "Salvar como PDF" e marque "Gráficos de segundo plano".');
+      setTimeout(() => {
+        window.print();
+      }, 450);
+    }
+
+    // Toast Notification Helper
+    let toastTimeout = null;
+    function showToast(title, msg, isError = false) {
+      const banner = document.getElementById('toastBanner');
+      const iconBox = document.getElementById('toastIcon');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMessage').textContent = msg;
+
+      if (isError) {
+        iconBox.className = 'p-2 rounded-xl bg-red-500/20 text-red-400 shrink-0';
+      } else {
+        iconBox.className = 'p-2 rounded-xl bg-emerald-500/20 text-emerald-400 shrink-0';
+      }
+
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideToast, 6000);
+    }
+
+    function hideToast() {
+      document.getElementById('toastBanner').classList.add('hidden');
+    }
+
+    // Initial render
+    renderAllGalleries();
+  </script>
 </body>
 </html>

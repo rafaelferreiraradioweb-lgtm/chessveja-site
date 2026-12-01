@@ -3,272 +3,293 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio - Clube Escola de Xadrez de Maceió (CEXM)</title>
-    <!-- Tailwind CSS para estilização rápida e responsiva -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Laudo VIP - Chessveja</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        html { scroll-behavior: smooth; }
-        .bg-chess { background-color: #2b2b2b; }
-        .text-gold { color: #d4af37; }
-        .timeline-line {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 4px;
-            height: 100%;
-            background-color: #d4af37;
-            z-index: 0;
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f9; color: #333; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1, h2, h3 { color: #2c3e50; }
+        
+        .top-nav { margin-bottom: 20px; }
+        .top-nav a { color: #2c3e50; text-decoration: none; font-weight: bold; font-size: 14px; }
+        .top-nav a:hover { text-decoration: underline; }
+
+        .form-group { margin-bottom: 15px; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; color: #2c3e50; }
+        
+        input[type="password"], input[type="text"], select { 
+            width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; box-sizing: border-box;
         }
         
-        /* A mágica para deixar a foto perfeitamente quadrada e sem cortar o rosto */
-        .instructor-img-square {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            object-position: center top;
-            display: block;
-        }
+        button { background-color: #2c3e50; color: white; padding: 14px 20px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px; transition: 0.3s; }
+        button:hover:not(:disabled) { background-color: #1a252f; }
+        button:disabled { opacity: 0.65; cursor: not-allowed; }
+        
+        .btn-print { background-color: #2ecc71; margin-bottom: 10px; }
+        .btn-print:hover { background-color: #27ae60; }
+        
+        .btn-whatsapp { background-color: #25D366; display: block; text-align: center; text-decoration: none; color: white; padding: 14px 20px; border-radius: 5px; font-size: 16px; font-weight: bold; margin-top: 15px; transition: 0.3s; }
+        .btn-whatsapp:hover { background-color: #1ebe57; }
 
-        @media (max-width: 768px) {
-            .timeline-line { left: 20px; }
-            .timeline-content { width: 100% !important; padding-left: 50px !important; text-align: left !important; }
-            .timeline-dot { left: 20px !important; transform: translateX(-50%) !important; }
+        #laudo-area { margin-top: 30px; display: none; padding-top: 20px; border-top: 2px dashed #ccc; }
+        #cabecalho-pdf { display: none; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #2c3e50; padding-bottom: 10px; }
+        
+        #resultado-texto h3 { margin-top: 25px; border-bottom: 2px solid #d4af37; padding-bottom: 5px; color: #1a252f; }
+        #resultado-texto ul { padding-left: 20px; }
+        #resultado-texto li { margin-bottom: 8px; line-height: 1.5; }
+        
+        @media print {
+            body { background-color: white; padding: 0; }
+            .top-nav, #senha-section, #controls-section, button, .btn-whatsapp { display: none !important; }
+            .container { box-shadow: none; border: none; max-width: 100%; padding: 0; }
+            #cabecalho-pdf { display: block; }
+            #laudo-area { display: block; margin-top: 0; border: none; }
+            @page { margin: 2cm; }
         }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+<body>
 
-    <!-- Navegação -->
-    <nav class="bg-chess text-white p-4 sticky top-0 z-50 shadow-lg">
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <h1 class="text-xl font-bold tracking-wider text-gold">CHESSVEJA & CEXM</h1>
-            <ul class="flex space-x-4 md:space-x-6 text-sm font-medium">
-                <li><a href="index.html" class="hover:text-gold transition">Início</a></li>
-                <li><a href="midia.html" class="hover:text-gold transition">Mídia</a></li> <!-- NOVO LINK DE MÍDIA AQUI -->
-                <li><a href="#instrutores" class="hover:text-gold transition">Instrutores</a></li>
-                <li><a href="#projetos" class="hover:text-gold transition">Trajetória</a></li>
-                <li><a href="#galeria" class="hover:text-gold transition">Galeria</a></li>
-                <li><a href="#clube" class="hover:text-gold transition">O Clube</a></li>
-            </ul>
-        </div>
-    </nav>
+<div class="container">
+    <div class="top-nav">
+        <a href="index.html"><i class="fas fa-arrow-left"></i> Voltar para o site</a>
+    </div>
 
-    <!-- Hero Section -->
-    <header class="bg-chess text-white py-20 text-center border-b-4 border-yellow-600">
-        <div class="max-w-4xl mx-auto px-4">
-            <img src="logo-cexm.jpg" alt="Logo CEXM" class="mx-auto h-40 w-40 rounded-full mb-6 border-4 border-yellow-600 object-cover shadow-2xl">
-            <h2 class="text-4xl md:text-5xl font-extrabold mb-4">Portfólio de Impacto e Educação</h2>
-            <p class="text-lg md:text-xl text-gray-300">Clube Escola de Xadrez de Maceió (CEXM) + Chessveja</p>
-        </div>
-    </header>
+    <div id="senha-section">
+        <h2><i class="fas fa-lock"></i> Acesso Restrito - Diagnóstico VIP</h2>
+        <p>Área exclusiva para geração de laudos técnicos avançados.</p>
+        <input type="password" id="senha" placeholder="Digite a senha de acesso" onkeydown="if(event.key === 'Enter') verificarSenha()">
+        <button id="btn-entrar" onclick="verificarSenha()">Entrar</button>
+    </div>
 
-    <!-- Estatísticas (Counters) -->
-    <section class="py-10 bg-yellow-500 text-gray-900">
-        <div class="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div>
-                <h4 class="text-4xl font-bold">25+</h4>
-                <p class="font-semibold mt-2">Escolas Atendidas</p>
-            </div>
-            <div>
-                <h4 class="text-4xl font-bold">20+</h4>
-                <p class="font-semibold mt-2">Anos de Experiência</p>
-            </div>
-            <div>
-                <h4 class="text-4xl font-bold">2.000+</h4>
-                <p class="font-semibold mt-2">Alunos no Proj. SESC</p>
-            </div>
-            <div>
-                <h4 class="text-4xl font-bold">100+</h4>
-                <p class="font-semibold mt-2">Alunos Online no BR</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Instrutores Section -->
-    <section id="instrutores" class="py-16 max-w-6xl mx-auto px-4">
-        <h3 class="text-3xl font-bold text-center mb-12 text-gray-900 border-b-2 border-yellow-500 inline-block pb-2">Nossos Instrutores</h3>
+    <div id="controls-section" style="display: none;">
+        <h2><i class="fas fa-chess-knight"></i> Diagnóstico IA do RafaelChessveja</h2>
+        <p>O sistema extrai as partidas e gera um dossiê técnico, Plano de Ação e comenta a melhor partida do aluno.</p>
         
-        <div class="grid md:grid-cols-2 gap-12">
-            <!-- Rafael Ferreira -->
-            <div class="bg-white rounded-lg shadow-xl overflow-hidden hover:shadow-2xl transition duration-300">
-                <div class="bg-gray-200 overflow-hidden">
-                    <img src="rafael-ferreira.jpg" alt="Rafael Ferreira" class="instructor-img-square">
-                </div>
-                <div class="p-6">
-                    <h4 class="text-2xl font-bold text-gray-800 mb-1">Rafael Ferreira</h4>
-                    <p class="text-sm text-yellow-600 font-bold mb-4">Mestre LBX, Instrutor FEXEAL & Certificado FIDE (TEA)</p>
-                    <p class="text-gray-600 leading-relaxed mb-4 text-sm">
-                        Com mais de 20 anos de dedicação ao ensino do xadrez, Rafael é referência na formação de enxadristas. Possui passagens marcantes pela Secretaria de Educação de Alagoas, atuando em mais de 25 escolas, além de projetos sociais como o Lar das Meninas. É um dos principais instrutores à frente do prestigiado Projeto SESC (2024, 2025 e 2026), integrando tecnologia e estratégias pedagógicas para impactar mais de 2.000 alunos da rede municipal de Maceió. <strong>Possui certificação oficial da FIDE (Federação Internacional de Xadrez) para o ensino de xadrez a pessoas com TEA (Transtorno do Espectro Autista).</strong>
-                    </p>
-                </div>
-            </div>
-
-            <!-- Graziela Garcia -->
-            <div class="bg-white rounded-lg shadow-xl overflow-hidden hover:shadow-2xl transition duration-300">
-                <div class="bg-gray-200 overflow-hidden">
-                    <img src="graziela-garcia.jpg" alt="Graziela Garcia" class="instructor-img-square">
-                </div>
-                <div class="p-6">
-                    <h4 class="text-2xl font-bold text-gray-800 mb-1">Graziela Garcia</h4>
-                    <p class="text-sm text-yellow-600 font-bold mb-4">Presidente do CEXM, Educadora & Certificada FIDE (TEA)</p>
-                    <p class="text-gray-600 leading-relaxed mb-4 text-sm">
-                        Unindo uma sólida formação em Gestão Financeira (FAT) e Pós-Graduação no Ensino da Matemática, Graziela atua como Presidente do Clube Escola de Xadrez de Maceió (CEXM). Traz uma abordagem estruturada para o ensino do xadrez desde 2002. Com vasta experiência em instituições como o Colégio Santíssimo Sacramento, integra o corpo técnico do Projeto SESC. <strong>Possui certificação oficial da FIDE (Federação Internacional de Xadrez) para o ensino adaptado e inclusivo de xadrez a pessoas com TEA (Transtorno do Espectro Autista).</strong>
-                    </p>
-                </div>
-            </div>
+        <div class="form-group">
+            <label for="plataforma">Fonte das Partidas:</label>
+            <select id="plataforma" onchange="atualizarInterface()">
+                <option value="lichess">Lichess (Últimas 20 partidas)</option>
+                <option value="chesscom">Chess.com (Últimas 20 partidas)</option>
+                <option value="estudo">Lichess (Link de Estudo Específico)</option>
+            </select>
         </div>
-    </section>
 
-    <!-- Timeline Projetos e Oficinas -->
-    <section id="projetos" class="py-16 bg-gray-100 relative overflow-hidden">
-        <div class="max-w-6xl mx-auto px-4 relative">
-            <h3 class="text-3xl font-bold text-center mb-16 text-gray-900 border-b-2 border-yellow-500 inline-block pb-2">Nossa Trajetória e Projetos</h3>
+        <div class="form-group" id="group-nick">
+            <label id="label-nick" for="input-nick">Nickname do Jogador (Alvo da Análise):</label>
+            <input type="text" id="input-nick" placeholder="Ex: Hikaru, MagnusCarlsen...">
+        </div>
+
+        <div class="form-group" id="group-link" style="display: none;">
+            <label for="input-link">Link do Estudo no Lichess:</label>
+            <input type="text" id="input-link" placeholder="Ex: https://lichess.org/study/XXXXXXX">
+        </div>
+
+        <button id="btn-gerar" onclick="gerarDiagnostico()"><i class="fas fa-cogs"></i> Gerar Laudo Técnico</button>
+        <div id="status" style="margin-top:15px; font-weight:bold; color:#e74c3c; text-align: center;"></div>
+    </div>
+
+    <div id="cabecalho-pdf">
+        <h1>CHESSVEJA - LAUDO TÉCNICO OFICIAL</h1>
+        <p><strong>Avaliador Chefe:</strong> Prof. Rafael Ferreira</p>
+        <p><em>Análise técnica estruturada por Inteligência Artificial.</em></p>
+    </div>
+
+    <div id="laudo-area">
+        <div id="resultado-texto"></div>
+        
+        <div style="margin-top: 40px; text-align: center;">
+            <button class="btn-print" onclick="window.print()"><i class="fas fa-print"></i> Imprimir Laudo em PDF</button>
+            <a href="https://api.whatsapp.com/send?phone=5582996535079&text=Ol%C3%A1%20Mestre%20Rafael!%20Acabei%20de%20ler%20meu%20diagn%C3%B3stico%20VIP%20e%20gostaria%20de%20agendar%20uma%20aula%20para%20corrigir%20meus%20erros." target="_blank" class="btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> Agendar Aula com o Mestre
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function atualizarInterface() {
+        const plataforma = document.getElementById('plataforma').value;
+        const groupLink = document.getElementById('group-link');
+        groupLink.style.display = plataforma === 'estudo' ? 'block' : 'none';
+    }
+
+    function limparPGNsParaEnvio(rawPgns) {
+        return rawPgns
+            .replace(/\{[^}]*\}/g, ' ')
+            .split('\n')
+            .filter(l => !l.trim().startsWith('[') || /^\[(White|Black|Result|Opening|ECO|Date|WhiteElo|BlackElo)\s/i.test(l.trim()))
+            .join('\n')
+            .replace(/[ \t]+/g, ' ')
+            .trim();
+    }
+
+    async function verificarSenha() {
+        const senha = document.getElementById('senha').value.trim();
+        const botao = document.getElementById('btn-entrar');
+
+        if (!senha) {
+            alert('Digite a senha antes de entrar.');
+            return;
+        }
+        
+        botao.disabled = true;
+        botao.innerText = "Verificando...";
+        
+        try {
+            const res = await fetch('/api/auth', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ senha: senha })
+            });
             
-            <div class="relative w-full">
-                <!-- Linha central da Timeline -->
-                <div class="timeline-line hidden md:block"></div>
+            const rawText = await res.text();
+            let data;
+            try {
+                data = JSON.parse(rawText);
+            } catch (e) {
+                throw new Error(`Resposta inesperada do servidor (HTTP ${res.status}). Verifique o arquivo api/auth.js.`);
+            }
+            
+            if (res.ok && data.success) {
+                document.getElementById('senha-section').style.display = 'none';
+                document.getElementById('controls-section').style.display = 'block';
+                window.senhaAutenticada = senha; 
+            } else {
+                alert(data.error || 'Senha incorreta!');
+            }
+        } catch (error) {
+            alert(error.message || 'Erro de conexão com o servidor.');
+        } finally {
+            botao.disabled = false;
+            botao.innerText = "Entrar";
+        }
+    }
 
-                <!-- 2026 -->
-                <div class="relative flex md:justify-between items-center w-full mb-12">
-                    <div class="timeline-dot absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-500 rounded-full border-4 border-white z-10 shadow"></div>
-                    <div class="timeline-content w-full md:w-5/12 text-right pr-8">
-                        <span class="text-yellow-600 font-bold text-xl">2026</span>
-                        <h4 class="text-xl font-bold text-gray-800 mt-2">SESC nas Escolas & Praça RENASCE SALGADINHO</h4>
-                        <p class="text-gray-600 mt-2">Consolidação do Projeto SESC Saúde e Esportes (Junho/2026), somando a marca de mais de 2.000 alunos impactados em 6 escolas por ano na rede municipal de Maceió/AL. Atualmente, o projeto gratuito <strong>Xadrez na Praça</strong> acontece na Praça RENASCE SALGADINHO, mantendo o esporte acessível, junto com as aulas contínuas no Colégio Santíssimo Sacramento.</p>
-                    </div>
-                    <div class="hidden md:block w-5/12 pl-8">
-                        <img src="foto-2026.jpg" alt="Projetos 2026" class="rounded-lg shadow-lg object-cover h-48 w-full">
-                    </div>
-                </div>
+    async function gerarDiagnostico() {
+        const nick = document.getElementById('input-nick').value.trim();
+        const plataforma = document.getElementById('plataforma').value;
+        const linkEstudo = document.getElementById('input-link').value.trim();
+        const statusDiv = document.getElementById('status');
+        const laudoArea = document.getElementById('laudo-area');
+        const resultadoTexto = document.getElementById('resultado-texto');
+        const btnGerar = document.getElementById('btn-gerar');
 
-                <!-- 2025 -->
-                <div class="relative flex md:justify-between items-center w-full mb-12 flex-row-reverse">
-                    <div class="timeline-dot absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-500 rounded-full border-4 border-white z-10 shadow"></div>
-                    <div class="timeline-content w-full md:w-5/12 text-left pl-8">
-                        <span class="text-yellow-600 font-bold text-xl">2025</span>
-                        <h4 class="text-xl font-bold text-gray-800 mt-2">SESC e Colégio Sacramento</h4>
-                        <p class="text-gray-600 mt-2">Atendimento de peso no Projeto SESC Saúde e Esportes (Maio/2025) em 6 escolas públicas de Maceió. Crescimento e fortalecimento da parceria com o Colégio Santíssimo Sacramento, ensinando xadrez de forma curricular para crianças do ensino fundamental.</p>
-                    </div>
-                    <div class="hidden md:block w-5/12 pr-8">
-                        <img src="foto-2025.jpg" alt="Projetos 2025" class="rounded-lg shadow-lg object-cover h-48 w-full">
-                    </div>
-                </div>
+        if (!nick) {
+            statusDiv.style.color = "#e74c3c";
+            statusDiv.innerText = "Por favor, digite o Nickname do jogador alvo da análise.";
+            return;
+        }
 
-                <!-- 2024 -->
-                <div class="relative flex md:justify-between items-center w-full mb-12">
-                    <div class="timeline-dot absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-500 rounded-full border-4 border-white z-10 shadow"></div>
-                    <div class="timeline-content w-full md:w-5/12 text-right pr-8">
-                        <span class="text-yellow-600 font-bold text-xl">2024</span>
-                        <h4 class="text-xl font-bold text-gray-800 mt-2">Torneio TJAL, JUFS & Início SESC</h4>
-                        <p class="text-gray-600 mt-2">Organização e arbitragem do 1º Torneio de Xadrez da Justiça Alagoana (TJAL) e dos Jogos das Universidades Federais (JUFS) na UFAL. Início da grandiosa parceria com o Projeto SESC (Julho/2024), levando o esporte para o ambiente escolar público em grande escala.</p>
-                    </div>
-                    <div class="hidden md:block w-5/12 pl-8">
-                        <img src="foto-2024.jpg" alt="Projetos 2024" class="rounded-lg shadow-lg object-cover h-48 w-full">
-                    </div>
-                </div>
+        if (plataforma === 'estudo' && !linkEstudo) {
+            statusDiv.style.color = "#e74c3c";
+            statusDiv.innerText = "Por favor, cole o Link do Estudo do Lichess.";
+            return;
+        }
 
-                <!-- 2023 -->
-                <div class="relative flex md:justify-between items-center w-full mb-12 flex-row-reverse">
-                    <div class="timeline-dot absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-500 rounded-full border-4 border-white z-10 shadow"></div>
-                    <div class="timeline-content w-full md:w-5/12 text-left pl-8">
-                        <span class="text-yellow-600 font-bold text-xl">2023</span>
-                        <h4 class="text-xl font-bold text-gray-800 mt-2">Xadrez na Praça & Torneio OAB</h4>
-                        <p class="text-gray-600 mt-2">Realização do pioneiro Projeto Xadrez na Praça do Santo Eduardo (7 meses de impacto gratuito e popular), organização do evento histórico "I Xadrez Direito" na OAB Alagoas e palestras sobre noções e regras na Escola Estadual Adeilza Maria.</p>
-                    </div>
-                    <div class="hidden md:block w-5/12 pr-8">
-                        <img src="foto-2023.jpg" alt="Projetos 2023" class="rounded-lg shadow-lg object-cover h-48 w-full">
-                    </div>
-                </div>
+        btnGerar.disabled = true;
+        statusDiv.style.color = "#2c3e50";
+        statusDiv.innerText = "1/2: Extraindo as partidas da base de dados... 🎣";
+        laudoArea.style.display = 'none';
 
-            </div>
-        </div>
-    </section>
+        try {
+            let pgns = "";
 
-    <!-- Galeria de Fotos Mosaico -->
-    <section id="galeria" class="py-16 max-w-6xl mx-auto px-4">
-        <h3 class="text-3xl font-bold text-center mb-12 text-gray-900 border-b-2 border-yellow-500 inline-block pb-2">Nosso Impacto em Imagens</h3>
-        
-        <!-- NOSSOS EVENTOS -->
-        <div class="mb-12">
-            <h4 class="text-2xl font-bold text-gray-800 mb-6 flex items-center"><i class="fas fa-medal text-yellow-500 mr-3"></i> NOSSOS EVENTOS</h4>
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                <div class="overflow-hidden rounded-lg shadow-md aspect-square group bg-gray-200">
-                    <img src="nosso-evento-1.jpg" alt="Evento CEXM" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
-                </div>
-                <div class="overflow-hidden rounded-lg shadow-md aspect-square group bg-gray-200">
-                    <img src="nosso-evento-2.jpg" alt="Evento CEXM" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
-                </div>
-                <div class="overflow-hidden rounded-lg shadow-md aspect-square group bg-gray-200">
-                    <img src="nosso-evento-3.jpg" alt="Evento CEXM" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
-                </div>
-                <div class="overflow-hidden rounded-lg shadow-md aspect-square group bg-gray-200">
-                    <img src="nosso-evento-4.jpg" alt="Evento CEXM" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
-                </div>
-            </div>
-        </div>
+            if (plataforma === 'lichess') {
+                const res = await fetch(`https://lichess.org/api/games/user/${nick}?max=20&perfType=rapid,blitz`);
+                if (!res.ok) throw new Error("Nick não encontrado ou sem partidas recentes no Lichess.");
+                pgns = await res.text();
+            } 
+            else if (plataforma === 'chesscom') {
+                const archiveRes = await fetch(`https://api.chess.com/pub/player/${nick.toLowerCase()}/games/archives`);
+                if (!archiveRes.ok) throw new Error("Nick não encontrado no Chess.com.");
+                const archivesData = await archiveRes.json();
+                const archives = archivesData.archives;
+                
+                if (!archives || archives.length === 0) {
+                    throw new Error("Jogador sem histórico no Chess.com.");
+                }
 
-        <!-- EVENTOS COM PARCEIROS -->
-        <div class="mb-12">
-            <h4 class="text-2xl font-bold text-gray-800 mb-6 flex items-center"><i class="fas fa-handshake text-yellow-500 mr-3"></i> EVENTOS COM PARCEIROS</h4>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-                <div class="overflow-hidden rounded-lg shadow-md md:col-span-2 aspect-video group bg-gray-200">
-                    <img src="evento-parceiro-1.jpg" alt="Evento Parceiro" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
-                </div>
-                <div class="overflow-hidden rounded-lg shadow-md aspect-video group bg-gray-200">
-                    <img src="evento-parceiro-2.jpg" alt="Evento Parceiro" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
-                </div>
-                <div class="overflow-hidden rounded-lg shadow-md aspect-video group bg-gray-200">
-                    <img src="evento-parceiro-3.jpg" alt="Evento Parceiro" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
-                </div>
-                <div class="overflow-hidden rounded-lg shadow-md md:col-span-2 aspect-video group bg-gray-200">
-                    <img src="evento-parceiro-4.jpg" alt="Evento Parceiro" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
-                </div>
-            </div>
-        </div>
+                let pgnsArray = [];
+                for (let i = archives.length - 1; i >= 0 && pgnsArray.length < 20; i--) {
+                    const monthRes = await fetch(archives[i]);
+                    const monthData = await monthRes.json();
+                    const games = (monthData.games || []).filter(g => g.pgn);
+                    
+                    for (let j = games.length - 1; j >= 0 && pgnsArray.length < 20; j--) {
+                        pgnsArray.push(games[j].pgn);
+                    }
+                }
+                pgns = pgnsArray.join("\n\n");
+            }
+            else if (plataforma === 'estudo') {
+                const regexEstudo = /study\/([a-zA-Z0-9]+)/;
+                const match = linkEstudo.match(regexEstudo);
+                
+                if (!match) {
+                    throw new Error("Link inválido. Use o formato https://lichess.org/study/ABC123xy");
+                }
+                
+                const idEstudo = match[1];
+                const res = await fetch(`https://lichess.org/api/study/${idEstudo}.pgn`);
+                if (!res.ok) throw new Error("Não foi possível acessar o estudo. Verifique se ele é público.");
+                pgns = await res.text();
+            }
 
-        <!-- RESULTADOS ONLINE - LICHESS -->
-        <div class="mt-12">
-            <h4 class="text-2xl font-bold text-gray-800 mb-6 flex items-center"><i class="fas fa-trophy text-yellow-500 mr-3"></i> RESULTADOS ONLINE - LICHESS</h4>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="overflow-hidden rounded-lg shadow-md aspect-video group bg-gray-200">
-                    <img src="resultado-lichess-1.jpg" alt="Troféu Lichess" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
-                </div>
-                <div class="overflow-hidden rounded-lg shadow-md aspect-video group bg-gray-200">
-                    <img src="resultado-lichess-2.jpg" alt="Troféu Lichess" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
-                </div>
-                <div class="overflow-hidden rounded-lg shadow-md aspect-video group bg-gray-200">
-                    <img src="resultado-lichess-3.jpg" alt="Troféu Lichess" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
-                </div>
-                <div class="overflow-hidden rounded-lg shadow-md aspect-video group bg-gray-200">
-                    <img src="resultado-lichess-4.jpg" alt="Troféu Lichess" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
-                </div>
-            </div>
-        </div>
-    </section>
+            if (!pgns || pgns.trim() === "") {
+                statusDiv.style.color = "#e74c3c";
+                statusDiv.innerText = "Nenhuma partida válida foi encontrada para análise.";
+                return;
+            }
 
-    <!-- Sobre o CEXM -->
-    <section id="clube" class="py-16 bg-chess text-white text-center">
-        <div class="max-w-4xl mx-auto px-4">
-            <h3 class="text-3xl font-bold mb-6 text-gold">Sobre o CEXM</h3>
-            <p class="text-lg text-gray-300 leading-relaxed mb-6">
-                O Clube Escola de Xadrez de Maceió é uma iniciativa pioneira fundada para difundir o xadrez como ferramenta educacional e esportiva. Sob a presidência de Graziela Lopes Pereira Garcia e a liderança técnica de Rafael Ferreira, em parceria com Allan Gadelha (médico) e João Paulo Galvão (contador), o clube proporciona um ambiente altamente estimulante para o aprendizado e competição.
-            </p>
-            <div class="bg-gray-800 p-6 rounded-lg inline-block text-left shadow-lg border border-gray-700">
-                <ul class="space-y-3">
-                    <li><i class="fas fa-building text-yellow-500 w-6"></i> <strong>CNPJ:</strong> 27.942.107/0001-05</li>
-                    <li><i class="fas fa-calendar-alt text-yellow-500 w-6"></i> <strong>Funcionamento:</strong> TERÇAS QUARTAS E QUINTAS DAS 16H AS 20H GRÁTIS</li>
-                    <li><i class="fas fa-handshake text-yellow-500 w-6"></i> <strong>Serviços:</strong> Torneios, Palestras, Oficinas e Parcerias Corporativas</li>
-                    <li><i class="fab fa-whatsapp text-yellow-500 w-6"></i> <strong>WhatsApp:</strong> (82) 99653-5079</li>
-                    <li><i class="fab fa-instagram text-yellow-500 w-6"></i> <strong>Instagram:</strong> @aulasdexadrezemmaceio</li>
-                </ul>
-            </div>
-        </div>
-    </section>
+            const pgnsLimpos = limparPGNsParaEnvio(pgns);
 
-    <footer class="bg-black text-gray-400 text-center py-6 border-t border-gray-800">
-        <p>&copy; 2026 Clube Escola de Xadrez de Maceió & Chessveja. Todos os direitos reservados.</p>
-    </footer>
+            statusDiv.innerText = "2/2: Inteligência Artificial avaliando performance e redigindo o Laudo... ⏳";
+
+            const instrucaoIA = `O jogador alvo exclusivo desta análise é: "${nick}". 
+Analise as partidas fornecidas. OBRIGATÓRIO estruturar o laudo em exatamente 4 seções, usando títulos h3 HTML: 
+<h3>1. Pontos Fortes</h3> (Destaque os acertos do jogador alvo)
+<h3>2. Principais Fraquezas</h3> (Identifique os padrões de erro)
+<h3>3. Plano de Ação</h3> (Sugira exercícios táticos/estratégicos baseados nos erros)
+<h3>4. Partida Destaque Comentada</h3> (Identifique no PGN a partida onde o jogador alvo obteve a maior performance/precisão. Mostre os lances principais dessa partida com comentários analíticos lance a lance).`;
+
+            const apiRes = await fetch('/api/diagnose', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    pgns: pgnsLimpos, 
+                    nick: nick,
+                    plataforma: plataforma,
+                    instructions: instrucaoIA,
+                    senhaAutenticacao: window.senhaAutenticada
+                })
+            });
+
+            const rawText = await apiRes.text();
+            let data;
+            try {
+                data = JSON.parse(rawText);
+            } catch (e) {
+                throw new Error(`Servidor demorou ou retornou resposta inválida (HTTP ${apiRes.status}).`);
+            }
+            
+            if (apiRes.ok && data.analysis) {
+                resultadoTexto.innerHTML = data.analysis;
+                statusDiv.style.color = "#27ae60";
+                statusDiv.innerText = "Laudo VIP e Partida Destaque gerados com sucesso!";
+                laudoArea.style.display = 'block';
+            } else {
+                throw new Error(data.error || "Erro desconhecido ao gerar laudo com a IA.");
+            }
+
+        } catch (error) {
+            statusDiv.style.color = "#e74c3c";
+            statusDiv.innerText = "Erro: " + error.message;
+        } finally {
+            btnGerar.disabled = false;
+        }
+    }
+</script>
 
 </body>
 </html>

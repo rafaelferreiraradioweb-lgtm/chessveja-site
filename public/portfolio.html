@@ -3,346 +3,756 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfólio Institucional — CEXM &amp; Chessveja</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Portfólio Institucional — Clube Escola de Xadrez de Maceió (CEXM) | Chessveja</title>
+  <meta name="description" content="Portfólio Institucional do Clube Escola de Xadrez de Maceió (CEXM) e Chessveja — Educação, Esporte, Inclusão, Torneios, Arbitragem e Projetos Comunitários em Alagoas (2023–2026)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
   <style>
     :root {
-      --bg-dark: #0D0D0D;
-      --bg-surface: #161616;
-      --gold: #C9A227;
-      --gold-light: #E2BE4B;
-      --ivory: #F5F0E8;
-      --crimson: #C0392B;
-      --crimson-hover: #A93226;
-      --border-subtle: rgba(201, 162, 39, 0.28);
+      --site-dark: #0D0D0D;
+      --site-gold: #C9A227;
+      --site-cream: #F5F0E8;
+      --site-red: #C0392B;
+      --primary: #0B2240;
+      --secondary: #1B4D89;
+      --accent: #D4AF37;
+      --ink-heading: #0F172A;
+      --ink-body: #1E293B;
     }
 
     * {
       box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #CBD5E1;
+      color: var(--ink-body);
       margin: 0;
       padding: 0;
     }
 
-    body {
-      font-family: "Inter", sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--ivory);
-      min-height: 100vh;
+    .font-display {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    .doc-heading {
+      color: var(--primary);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .doc-text {
+      color: var(--ink-body);
+      font-weight: 400;
+      line-height: 1.65;
+    }
+
+    .doc-caption {
+      color: var(--ink-body);
+      font-weight: 600;
+    }
+
+    /* A4 Sheet Container */
+    .a4-sheet {
+      width: 210mm;
+      max-width: 100%;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .a4-cover {
+      min-height: 296mm;
+      background: linear-gradient(150deg, #0D0D0D 0%, var(--primary) 52%, var(--secondary) 100%);
       display: flex;
       flex-direction: column;
-    }
-
-    /* Cabeçalho / Navegação do Site */
-    .site-header {
-      background-color: rgba(13, 13, 13, 0.96);
-      border-bottom: 1px solid var(--border-subtle);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(8px);
-    }
-
-    .nav-container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
+      overflow: hidden;
+      position: relative;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ivory);
+    .chess-grid-overlay {
+      background-image:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.035) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.035) 75%);
+      background-size: 36px 36px;
+      background-position: 0 0, 0 18px, 18px -18px, -18px 0;
     }
 
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1.5px solid var(--gold);
+    .section-banner {
+      border-left: 5px solid var(--accent);
+      background: linear-gradient(90deg, rgba(11, 34, 64, 0.07) 0%, rgba(11, 34, 64, 0.01) 100%);
+    }
+
+    .avoid-break, .photo-frame {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .photo-frame {
+      background-color: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--gold);
-      font-size: 18px;
-      font-weight: 800;
-      background: var(--bg-surface);
+      cursor: zoom-in;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
-    .brand-title {
-      font-family: "Cinzel", Georgia, serif;
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.06em;
-      color: var(--gold);
+    .photo-frame:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14);
     }
 
-    .brand-sub {
-      font-size: 0.72rem;
-      color: rgba(245, 240, 232, 0.75);
+    .img-fit-contain {
+      width: 100%;
+      height: auto;
+      max-height: 310px;
+      object-fit: contain;
       display: block;
-      letter-spacing: 0.04em;
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .portrait-fit-contain {
+      width: 100%;
+      height: auto;
+      max-height: 290px;
+      object-fit: contain;
+      background-color: #F8FAFC;
+      display: block;
+      cursor: zoom-in;
     }
 
-    .nav-link {
-      text-decoration: none;
-      color: var(--ivory);
-      font-size: 0.875rem;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 8px;
-      transition: all 0.2s ease;
-      border: 1px solid transparent;
+    .cover-photo-contain {
+      width: 100%;
+      height: 155px;
+      object-fit: contain;
+      background-color: #FFFFFF;
+      padding: 4px;
+      display: block;
+      cursor: zoom-in;
     }
 
-    .nav-link:hover {
-      color: var(--gold);
-      border-color: var(--border-subtle);
-      background-color: rgba(201, 162, 39, 0.08);
-    }
-
-    .nav-link.active {
-      background-color: var(--gold);
-      color: var(--bg-dark);
-      font-weight: 700;
-    }
-
-    /* Barra de Ferramentas do Portfólio */
-    .portfolio-toolbar {
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 12px 20px;
-    }
-
-    .toolbar-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .portfolio-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .badge-institucional {
-      background-color: rgba(201, 162, 39, 0.15);
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      font-size: 0.72rem;
+    .btn-print-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 45;
+      background: var(--site-gold);
+      color: var(--site-dark);
+      border: 2px solid #FFFFFF;
+      padding: 12px 22px;
+      border-radius: 9999px;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .portfolio-label {
-      font-family: "Cinzel", Georgia, serif;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--ivory);
-    }
-
-    .toolbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-action {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-decoration: none;
+      font-size: 13px;
       cursor: pointer;
-      transition: all 0.2s ease;
-      border: 1px solid transparent;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+      transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
-    .btn-outline-gold {
-      background-color: transparent;
-      color: var(--gold);
-      border-color: var(--gold);
+    .btn-print-float:hover {
+      transform: translateY(-2px);
+      background: #E0B836;
     }
 
-    .btn-outline-gold:hover {
-      background-color: rgba(201, 162, 39, 0.14);
-      color: var(--gold-light);
-    }
-
-    .btn-crimson {
-      background-color: var(--crimson);
-      color: #FFFFFF;
-      border-color: var(--crimson);
-    }
-
-    .btn-crimson:hover {
-      background-color: var(--crimson-hover);
-    }
-
-    /* Área de Exibição do Documento A4 */
-    .viewer-wrapper {
-      flex: 1;
-      width: 100%;
-      background-color: #CBD5E1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .portfolio-iframe {
-      width: 100%;
-      flex: 1;
-      min-height: calc(100vh - 130px);
-      border: none;
-      display: block;
-      background-color: #CBD5E1;
-    }
-
-    /* Rodapé Compacto */
-    .site-footer {
-      background-color: var(--bg-dark);
-      border-top: 1px solid var(--border-subtle);
-      padding: 14px 20px;
-      text-align: center;
-      font-size: 0.78rem;
-      color: rgba(245, 240, 232, 0.7);
-    }
-
-    .site-footer strong {
-      color: var(--gold);
-    }
-
-    @media (max-width: 640px) {
-      .nav-container {
-        justify-content: center;
-        text-align: center;
+    /* Print / A4 PDF Rules */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
       }
-      .toolbar-inner {
-        justify-content: center;
-        text-align: center;
+
+      html, body {
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        color: #0F172A !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
-      .portfolio-iframe {
-        min-height: calc(100vh - 175px);
+
+      .no-print, .btn-print-float {
+        display: none !important;
+      }
+
+      .a4-sheet {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+      }
+
+      .a4-cover {
+        min-height: 271mm !important;
+        height: 271mm !important;
+        page-break-after: always;
+        break-after: page;
+        border-radius: 0 !important;
+      }
+
+      .page-break-before {
+        page-break-before: always;
+        break-before: page;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Cabeçalho Principal -->
-  <header class="site-header">
-    <div class="nav-container">
-      <a href="index.html" class="brand">
-        <div class="brand-icon">♞</div>
+  <!-- ========================================================= -->
+  <!-- SITE CHESSVEJA TOP NAVIGATION BAR (NO-PRINT)              -->
+  <!-- ========================================================= -->
+  <nav class="no-print sticky top-0 z-40 border-b border-amber-500/30 shadow-xl" style="background-color: var(--site-dark); color: var(--site-cream);">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-xl shadow" style="background-color: var(--site-gold); color: var(--site-dark);">
+          ♞
+        </div>
         <div>
-          <span class="brand-title">CHESSVEJA • CEXM</span>
-          <span class="brand-sub">Clube Escola de Xadrez de Maceió</span>
+          <span class="font-display font-extrabold text-base sm:text-lg tracking-wider block leading-none" style="color: var(--site-gold);">
+            CHESSVEJA &amp; CEXM
+          </span>
+          <span class="text-[11px] text-stone-300 font-medium">
+            Clube Escola de Xadrez de Maceió • Aulas &amp; Projetos
+          </span>
         </div>
       </a>
 
-      <nav class="nav-links" aria-label="Navegação principal">
-        <a href="index.html" class="nav-link">Início</a>
-        <a href="index.html#aulas" class="nav-link">Aulas</a>
-        <a href="index.html#diagnostico" class="nav-link">Diagnóstico IA</a>
-        <a href="portfolio.html" class="nav-link active">Portfólio</a>
-        <a href="index.html#contato" class="nav-link">Contato</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Barra de Controles do Portfólio -->
-  <section class="portfolio-toolbar">
-    <div class="toolbar-inner">
-      <div class="portfolio-info">
-        <span class="badge-institucional">2023 – 2026</span>
-        <h1 class="portfolio-label">Portfólio Institucional — Clube Escola de Xadrez de Maceió (CEXM)</h1>
-      </div>
-
-      <div class="toolbar-actions">
-        <a id="btnOpenFull" href="/portfolio-cexm-pronto%20atualizado.html" target="_blank" rel="noopener noreferrer" class="btn-action btn-outline-gold">
-          Abrir em Tela Cheia ↗
+      <!-- Navigation Links -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm font-bold">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-stone-200 hover:text-amber-300 hover:bg-white/10 transition">
+          Início
         </a>
-        <button type="button" id="btnPrintDoc" class="btn-action btn-crimson">
-          Imprimir / Salvar PDF
-        </button>
+        <a href="portfolio.html" aria-current="page" class="px-3.5 py-1.5 rounded-lg shadow font-extrabold" style="background-color: var(--site-gold); color: var(--site-dark);">
+          Portfólio
+        </a>
+        <a href="midia.html" class="px-3 py-1.5 rounded-lg text-stone-200 hover:text-amber-300 hover:bg-white/10 transition">
+          Mídia
+        </a>
+        <a href="https://wa.me/5582999999999?text=Ol%C3%A1%20Professor%20Rafael!%20Vi%20o%20Portf%C3%B3lio%20do%20CEXM%20no%20site%20Chessveja." target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg text-white font-extrabold shadow transition hover:opacity-90" style="background-color: var(--site-red);">
+          Contato / Aulas
+        </a>
       </div>
     </div>
-  </section>
 
-  <!-- Incorporação do Novo Portfólio HTML -->
-  <main class="viewer-wrapper">
-    <iframe
-      id="portfolioFrame"
-      class="portfolio-iframe"
-      src="/portfolio-cexm-pronto%20atualizado.html"
-      title="Portfólio Institucional — Clube Escola de Xadrez de Maceió (CEXM)"
-      loading="eager">
-    </iframe>
-  </main>
+    <!-- Quick Section Jump Bar -->
+    <div class="border-t border-white/10 bg-black/60 px-4 py-1.5 overflow-x-auto">
+      <div class="max-w-6xl mx-auto flex items-center gap-3 text-[11px] font-semibold text-stone-300 whitespace-nowrap">
+        <span class="uppercase tracking-wider font-extrabold" style="color: var(--site-gold);">Seções:</span>
+        <a href="#sec-sobre" class="hover:text-white transition">01. Sobre o CEXM</a>
+        <span>•</span>
+        <a href="#sec-equipe" class="hover:text-white transition">02. Corpo Técnico</a>
+        <span>•</span>
+        <a href="#sec-titulos" class="hover:text-white transition">03. Títulos 2023</a>
+        <span>•</span>
+        <a href="#sec-escolas" class="hover:text-white transition">04. Escolas</a>
+        <span>•</span>
+        <a href="#sec-projetos" class="hover:text-white transition">05. Projetos &amp; Parcerias</a>
+        <span>•</span>
+        <a href="#sec-torneios" class="hover:text-white transition">06. Torneios &amp; Arbitragem</a>
+        <span>•</span>
+        <a href="#sec-alunos" class="hover:text-white transition">07. Alunos &amp; Pódios</a>
+        <span>•</span>
+        <a href="#section_2025_2026" class="font-extrabold hover:underline" style="color: var(--site-gold);">08. Projetos 2025–2026</a>
+      </div>
+    </div>
+  </nav>
 
-  <!-- Rodapé -->
-  <footer class="site-footer">
-    <strong>Chessveja</strong> &amp; <strong>CEXM — Clube Escola de Xadrez de Maceió</strong> • Maceió, Alagoas, Brasil
-  </footer>
+  <!-- Floating Print / Save PDF Button -->
+  <button type="button" class="btn-print-float no-print" onclick="window.print()">
+    Imprimir / Salvar PDF
+  </button>
 
-  <script>
-    (function () {
-      const primaryPath = "/portfolio-cexm-pronto%20atualizado.html";
-      const fallbackPath = "./public/portfolio-cexm-pronto%20atualizado.html";
-      const iframe = document.getElementById("portfolioFrame");
-      const openBtn = document.getElementById("btnOpenFull");
-      const printBtn = document.getElementById("btnPrintDoc");
+  <!-- ========================================================= -->
+  <!-- MAIN A4 PORTFOLIO DOCUMENT                                -->
+  <!-- ========================================================= -->
+  <main class="py-6 px-2 sm:px-6">
+    <div id="portfolioRoot" class="a4-sheet">
 
-      // Verifica automaticamente a rota publicada na Vercel (/ ou /public/)
-      fetch(primaryPath, { method: "HEAD" })
-        .then(function (res) {
-          if (!res.ok) {
-            iframe.src = fallbackPath;
-            openBtn.href = fallbackPath;
-          }
-        })
-        .catch(function () {
-          iframe.src = fallbackPath;
-          openBtn.href = fallbackPath;
-        });
+      <!-- ======================================================= -->
+      <!-- COVER PAGE                                              -->
+      <!-- ======================================================= -->
+      <section class="a4-cover chess-grid-overlay text-white p-8 sm:p-14">
+        <!-- Cover Top Bar -->
+        <div class="flex items-center justify-between border-b border-white/25 pb-5">
+          <div class="flex items-center gap-3">
+            <span class="px-3.5 py-1 rounded-full text-xs font-extrabold tracking-widest uppercase" style="background-color: var(--accent); color: var(--primary);">
+              Portfólio Institucional
+            </span>
+            <span class="text-xs font-semibold text-white tracking-wider uppercase hidden sm:inline">
+              Maceió • Alagoas • Brasil
+            </span>
+          </div>
+          <div class="text-right text-xs font-bold text-white">
+            Edição Institucional • 2023 – 2026
+          </div>
+        </div>
 
-      // Aciona a impressão do documento A4 incorporado
-      printBtn.addEventListener("click", function () {
-        try {
-          iframe.contentWindow.focus();
-          iframe.contentWindow.print();
-        } catch (e) {
-          window.open(openBtn.href, "_blank");
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
+        <!-- Cover Center Hero -->
+        <div class="my-auto py-8 flex flex-col items-center text-center">
+          <div class="mb-7">
+            <img
+              src="images/portfolio/logo-cexm.png"
+              alt="Logomarca Oficial CEXM"
+              onerror="this.style.display='none'; document.getElementById('fallbackCoverShield').classList.remove('hidden');"
+              class="max-h-48 max-w-xs object-contain rounded-2xl bg-white p-3 shadow-2xl border-2 mx-auto"
+              style="border-color: var(--accent);"
+            />
+            <div id="fallbackCoverShield" class="hidden w-40 h-40 sm:w-44 sm:h-44 rounded-3xl p-4 flex flex-col items-center justify-center shadow-2xl border-2 mx-auto" style="background-color: rgba(255,255,255,0.08); border-color: var(--accent);">
+              <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28">
+                <path d="M60 8 L104 24 V60 C104 88 84 106 60 114 C36 106 16 88 16 60 V24 L60 8 Z" fill="#0B2240" stroke="#D4AF37" stroke-width="4"/>
+                <path d="M42 86 H78 L75 78 H45 L42 86 Z M46 75 H74 L70 58 C76 53 81 45 79 36 C77 29 70 25 63 25 L59 20 L55 26 C47 28 41 36 42 46 C43 51 47 54 52 55 L46 75 Z" fill="#D4AF37"/>
+                <circle cx="54" cy="37" r="2.5" fill="#0B2240"/>
+              </svg>
+              <span class="font-display font-extrabold text-xl tracking-widest mt-1" style="color: var(--accent);">CEXM</span>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm font-extrabold tracking-[0.22em] uppercase mb-3" style="color: var(--accent);">
+            CLUBE ESCOLA DE XADREZ DE MACEIÓ
+          </p>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight text-white max-w-3xl">
+            PORTFÓLIO INSTITUCIONAL &amp; AULAS DE XADREZ
+          </h1>
+          <div class="w-28 h-1.5 rounded-full my-6" style="background-color: var(--accent);"></div>
+          <p class="text-base sm:text-xl text-white max-w-2xl font-medium leading-relaxed">
+            Clube Escola de Xadrez de Maceió — Educação, Esporte, Inclusão e Formação Enxadrística em Alagoas
+          </p>
+
+          <!-- Cover Highlights (01_Capa) -->
+          <div id="gallery_01_capa" class="w-full max-w-3xl mt-8">
+            <div class="grid grid-cols-3 gap-3">
+              <div class="rounded-xl overflow-hidden border-2 bg-white shadow-lg" style="border-color: var(--accent);">
+                <img src="images/portfolio/01_capa/pag01_foto01.jpg" alt="Atividades CEXM 1" class="cover-photo-contain" onerror="this.parentElement.style.display='none'" />
+              </div>
+              <div class="rounded-xl overflow-hidden border-2 bg-white shadow-lg" style="border-color: var(--accent);">
+                <img src="images/portfolio/01_capa/pag01_foto02.jpg" alt="Atividades CEXM 2" class="cover-photo-contain" onerror="this.parentElement.style.display='none'" />
+              </div>
+              <div class="rounded-xl overflow-hidden border-2 bg-white shadow-lg" style="border-color: var(--accent);">
+                <img src="images/portfolio/01_capa/pag01_foto03.jpg" alt="Atividades CEXM 3" class="cover-photo-contain" onerror="this.parentElement.style.display='none'" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cover Bottom Bar -->
+        <div class="border-t border-white/25 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-semibold text-white">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--accent);"></span>
+            <span>Liderança: Rafael Ferreira • Parceria Institucional CEXM</span>
+          </div>
+          <div>Filiado &amp; Atuante junto à FEXEAL / CBX</div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- BODY CONTENT PAGES                                      -->
+      <!-- ======================================================= -->
+      <div class="p-6 sm:p-12 space-y-10 bg-white">
+
+        <!-- Institutional Running Header -->
+        <div class="flex items-center justify-between border-b-2 pb-4" style="border-color: var(--primary);">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center font-display font-extrabold text-sm text-white" style="background-color: var(--primary);">
+              CEXM
+            </div>
+            <div>
+              <h2 class="text-sm font-extrabold uppercase tracking-wider doc-heading">Clube Escola de Xadrez de Maceió</h2>
+              <p class="text-xs doc-caption">Portfólio Institucional • Projetos, Aulas, Arbitragem e Conquistas</p>
+            </div>
+          </div>
+          <span class="text-xs font-extrabold px-3 py-1 rounded-full" style="background-color: rgba(212, 175, 55, 0.25); color: var(--primary);">
+            Maceió — AL
+          </span>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- SECTION 01: SOBRE O CEXM                              -->
+        <!-- ===================================================== -->
+        <section id="sec-sobre" class="space-y-4 scroll-mt-24">
+          <div class="section-banner pl-4 py-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--secondary);">01 • Identidade Institucional</span>
+            <h2 class="text-xl sm:text-2xl doc-heading">SOBRE O CEXM</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
+            <div class="md:col-span-2 space-y-3 text-sm doc-text">
+              <p>
+                O <strong class="text-slate-950">Clube Escola de Xadrez de Maceió (CEXM)</strong> é uma iniciativa pioneira fundada com o propósito de difundir o xadrez como ferramenta educacional e esportiva. Sob a liderança de <strong class="text-slate-950">Rafael Ferreira</strong>, em parceria com <strong class="text-slate-950">Allan Gadelha</strong> (médico) e <strong class="text-slate-950">João Paulo Galvão</strong> (contador), o clube tem como missão proporcionar um ambiente acolhedor e estimulante para o aprendizado e a prática do xadrez.
+              </p>
+              <p>
+                Com <strong class="text-slate-950">mais de 20 anos de experiência</strong> do seu líder no ensino do xadrez em <strong class="text-slate-950">mais de 25 escolas</strong>, o CEXM destaca-se pela dedicação em potencializar as habilidades escolares e cognitivas dos alunos por meio deste jogo milenar. Além disso, estabelece parcerias com empresas e instituições de ensino públicas e particulares, acumulando vasta experiência na organização de torneios, palestras, oficinas, cursos e eventos voltados aos jogos de tabuleiro (xadrez e damas).
+              </p>
+            </div>
+
+            <!-- Schedule & Stats Highlight Box -->
+            <div class="rounded-2xl p-5 text-white shadow-md avoid-break" style="background-color: var(--primary);">
+              <div class="mb-3 pb-2 border-b border-white/25">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--accent);">Funcionamento &amp; Atendimento</h3>
+              </div>
+              <p class="text-xs text-white leading-relaxed mb-4 font-medium">
+                Aberto ao público para prática livre às <strong>terças, quintas e sábados</strong>, além de oferecer aulas individuais ou em grupo diariamente em horário comercial.
+              </p>
+              <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/25 text-center">
+                <div class="bg-white/15 rounded-xl p-2">
+                  <div class="text-lg font-extrabold" style="color: var(--accent);">+20</div>
+                  <div class="text-[10px] text-white font-bold uppercase">Anos de Ensino</div>
+                </div>
+                <div class="bg-white/15 rounded-xl p-2">
+                  <div class="text-lg font-extrabold" style="color: var(--accent);">+25</div>
+                  <div class="text-[10px] text-white font-bold uppercase">Escolas Atendidas</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 items-center">
+            <div class="photo-frame">
+              <img src="images/portfolio/18_sobre_cexm/pag18_foto02.png" alt="Identidade Visual CEXM" class="img-fit-contain" onerror="this.parentElement.style.display='none'" />
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SECTION 02: CORPO TÉCNICO E PEDAGÓGICO                -->
+        <!-- ===================================================== -->
+        <section id="sec-equipe" class="space-y-5 scroll-mt-24">
+          <div class="section-banner pl-4 py-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--secondary);">02 • Liderança &amp; Docência</span>
+            <h2 class="text-xl sm:text-2xl doc-heading">CORPO TÉCNICO E PEDAGÓGICO</h2>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6">
+            <!-- Rafael Ferreira -->
+            <div class="rounded-2xl border-2 border-slate-300 bg-slate-50 p-5 sm:p-6 shadow-sm avoid-break">
+              <div class="flex flex-col sm:flex-row gap-5 items-start">
+                <div class="w-full sm:w-52 shrink-0">
+                  <div class="rounded-xl overflow-hidden border-2 bg-slate-50 shadow-sm" style="border-color: var(--accent);">
+                    <img src="images/portfolio/02_perfil_rafael/pag02_foto02.jpg" alt="Rafael Ferreira — Instrutor e Líder CEXM" class="portrait-fit-contain" onerror="this.parentElement.style.display='none'" />
+                  </div>
+                </div>
+                <div class="flex-1 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-lg sm:text-xl doc-heading">Rafael Ferreira</h3>
+                    <span class="text-xs font-bold px-3 py-1 rounded-full text-white" style="background-color: var(--secondary);">
+                      Líder Institucional • Instrutor Certificado FEXEAL
+                    </span>
+                  </div>
+                  <p class="text-xs font-extrabold uppercase tracking-wide" style="color: var(--primary);">
+                    Árbitro e Organizador de Eventos
+                  </p>
+                  <div class="text-sm doc-text space-y-2 pt-1">
+                    <p>
+                      Com vasta experiência como professor de xadrez em diversas instituições educacionais e projetos sociais, possui profundo conhecimento das estratégias e técnicas necessárias para ensinar o jogo de forma eficaz e envolvente. Sua trajetória profissional inclui passagens pela <strong class="text-slate-950">Secretaria de Educação de Alagoas</strong>, ministrando aulas em escolas municipais e estaduais, além de atuação em projetos sociais como o <strong class="text-slate-950">Lar das Meninas</strong>.
+                    </p>
+                    <p>
+                      Sua abordagem pedagógica é centrada no aluno, adaptando o ensino às necessidades individuais de cada estudante e incentivando o desenvolvimento do raciocínio lógico, concentração, tomada de decisões e resolução de problemas. Formado como instrutor de xadrez pela <strong class="text-slate-950">Federação de Xadrez do Estado de Alagoas (FEXEAL)</strong>, alia experiência no atendimento ao público e recursos digitais para tornar o aprendizado dinâmico, motivador e acessível a todas as idades e níveis de habilidade.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Graziela Garcia -->
+            <div class="rounded-2xl border-2 border-slate-300 bg-slate-50 p-5 sm:p-6 shadow-sm avoid-break">
+              <div class="flex flex-col sm:flex-row gap-5 items-start">
+                <div class="w-full sm:w-52 shrink-0">
+                  <div class="rounded-xl overflow-hidden border-2 bg-slate-50 shadow-sm" style="border-color: var(--accent);">
+                    <img src="images/portfolio/03_perfil_graziela/pag03_foto02.jpg" alt="Graziela Lopes Pereira Garcia — Instrutora CEXM" class="portrait-fit-contain" onerror="this.parentElement.style.display='none'" />
+                  </div>
+                </div>
+                <div class="flex-1 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-lg sm:text-xl doc-heading">Graziela Lopes Pereira Garcia</h3>
+                    <span class="text-xs font-bold px-3 py-1 rounded-full text-white" style="background-color: var(--secondary);">
+                      Instrutora Certificada pela FEXEAL
+                    </span>
+                  </div>
+                  <p class="text-xs font-extrabold uppercase tracking-wide" style="color: var(--primary);">
+                    Pós-Graduada no Ensino da Matemática
+                  </p>
+                  <div class="text-sm doc-text space-y-2 pt-1">
+                    <p>
+                      Residente em Maceió (AL), possui formação sólida com graduação em Tecnologia em Gestão Financeira pela Faculdade de Tecnologia de Alagoas (FAT, 2008), <strong class="text-slate-950">Pós-Graduação no Ensino da Matemática</strong> e certificação como Instrutora de Xadrez pela <strong class="text-slate-950">Federação de Xadrez do Estado de Alagoas (FEXEAL)</strong>.
+                    </p>
+                    <p>
+                      Atuou como Professora de Xadrez na Escola Municipal Ronalço dos Anjos, em Pão de Açúcar (2020–2021), e na Escola Estadual Cecília Carnaúba pelo Projeto Mais Educação da SEMED (abril a novembro de 2010), conduzindo aulas de iniciação ao xadrez no Ensino Fundamental. Desde 2002, atua também como professora particular de xadrez e reforço escolar em diversas disciplinas, promovendo o desenvolvimento integral dos estudantes.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SECTION 03: PRINCIPAIS TÍTULOS E CONQUISTAS (2023)    -->
+        <!-- ===================================================== -->
+        <section id="sec-titulos" class="space-y-4 page-break-before scroll-mt-24">
+          <div class="section-banner pl-4 py-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--secondary);">03 • Excelência Competitiva</span>
+            <h2 class="text-xl sm:text-2xl doc-heading">PRINCIPAIS TÍTULOS E CONQUISTAS (2023)</h2>
+          </div>
+
+          <p class="text-sm doc-text">
+            A excelência técnica da liderança do CEXM reflete-se diretamente nos resultados competitivos alcançados em âmbito estadual, nacional e internacional no ano de 2023:
+          </p>
+
+          <div class="overflow-hidden rounded-xl border-2 border-slate-300 shadow-sm avoid-break">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="text-white text-xs uppercase tracking-wider" style="background-color: var(--primary);">
+                  <th class="py-3 px-4 font-extrabold">Colocação</th>
+                  <th class="py-3 px-4 font-extrabold">Competição</th>
+                  <th class="py-3 px-4 font-extrabold">Federação</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-300 text-slate-900">
+                <tr class="bg-amber-50/70">
+                  <td class="py-2.5 px-4 font-extrabold" style="color: var(--primary);">Campeão (Invicto)</td>
+                  <td class="py-2.5 px-4 font-semibold text-slate-900">Pan-Americano Paraolímpico de Xadrez Clássico 2023</td>
+                  <td class="py-2.5 px-4 font-bold text-slate-800">FEXEAL / CBXE</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="py-2.5 px-4 font-extrabold text-slate-950">Vice-Campeão</td>
+                  <td class="py-2.5 px-4 font-semibold text-slate-900">Pan-Americano Absoluto de Xadrez Rápido 2023</td>
+                  <td class="py-2.5 px-4 font-bold text-slate-800">FEXEAL / CBXE</td>
+                </tr>
+                <tr class="bg-amber-50/70">
+                  <td class="py-2.5 px-4 font-extrabold" style="color: var(--primary);">Campeão</td>
+                  <td class="py-2.5 px-4 font-semibold text-slate-900">Copa Brasil Paraolímpico de Xadrez Clássico 2023</td>
+                  <td class="py-2.5 px-4 font-bold text-slate-800">FEXEAL / CBXE</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="py-2.5 px-4 font-extrabold text-slate-950">3º Lugar Absoluto</td>
+                  <td class="py-2.5 px-4 font-semibold text-slate-900">Copa do Brasil de Xadrez 2023</td>
+                  <td class="py-2.5 px-4 font-bold text-slate-800">CBXE</td>
+                </tr>
+                <tr class="bg-amber-50/70">
+                  <td class="py-2.5 px-4 font-extrabold" style="color: var(--primary);">Campeão (Invicto)</td>
+                  <td class="py-2.5 px-4 font-semibold text-slate-900">Jogos Paraolímpicos do Estado de Alagoas 2023</td>
+                  <td class="py-2.5 px-4 font-bold text-slate-800">FEXEAL / SELAJ</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="py-2.5 px-4 font-extrabold" style="color: var(--primary);">Campeão (Invicto)</td>
+                  <td class="py-2.5 px-4 font-semibold text-slate-900">Alagoano Absoluto de Duplas 2023</td>
+                  <td class="py-2.5 px-4 font-bold text-slate-800">FEXEAL</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2 items-center">
+            <div class="photo-frame"><img src="images/portfolio/06_principais_titulos/pag06_foto02.png" alt="Conquista 2023 - 1" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+            <div class="photo-frame"><img src="images/portfolio/06_principais_titulos/pag06_foto03.png" alt="Conquista 2023 - 2" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+          </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SECTION 04: EXPERIÊNCIAS PROFISSIONAIS                -->
+        <!-- ===================================================== -->
+        <section id="sec-escolas" class="space-y-4 scroll-mt-24">
+          <div class="section-banner pl-4 py-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--secondary);">04 • Trajetória Educacional</span>
+            <h2 class="text-xl sm:text-2xl doc-heading">EXPERIÊNCIAS PROFISSIONAIS MINISTRANDO AULAS</h2>
+          </div>
+
+          <p class="text-sm doc-text">
+            Atuação consolidada em redes públicas (estadual e municipais), instituições federais, colégios particulares e projetos sociais de Alagoas:
+          </p>
+
+          <div class="overflow-hidden rounded-xl border-2 border-slate-300 shadow-sm avoid-break">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="text-white text-xs uppercase tracking-wider" style="background-color: var(--primary);">
+                  <th class="py-2.5 px-4 font-extrabold">Instituição / Rede de Ensino</th>
+                  <th class="py-2.5 px-4 font-extrabold">Vínculo / Localidade</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-300 text-xs sm:text-sm text-slate-900">
+                <tr class="bg-white">
+                  <td class="py-2 px-4 font-bold text-slate-950">Secretaria de Educação de Alagoas (SEDUC-AL)</td>
+                  <td class="py-2 px-4 font-medium text-slate-800">Professor de Xadrez</td>
+                </tr>
+                <tr class="bg-slate-100">
+                  <td class="py-2 px-4 font-bold text-slate-950">CEFET-AL (atualmente IFAL)</td>
+                  <td class="py-2 px-4 font-medium text-slate-800">Ensino Técnico e Tecnológico – Alagoas</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="py-2 px-4 font-bold text-slate-950">Complexo Educacional Humberto Mendes</td>
+                  <td class="py-2 px-4 font-medium text-slate-800">Rede Educacional – Alagoas</td>
+                </tr>
+                <tr class="bg-slate-100">
+                  <td class="py-2 px-4 font-bold text-slate-950">Escola Municipal Cecília Carnaúba</td>
+                  <td class="py-2 px-4 font-medium text-slate-800">Rede Municipal / Projeto Mais Educação (SEMED)</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="py-2 px-4 font-bold text-slate-950">Escola Estadual Gaspar de Mendonça</td>
+                  <td class="py-2 px-4 font-medium text-slate-800">Rede Estadual – Alagoas</td>
+                </tr>
+                <tr class="bg-slate-100">
+                  <td class="py-2 px-4 font-bold text-slate-950">Escola Denisson Menezes</td>
+                  <td class="py-2 px-4 font-medium text-slate-800">Rede Educacional – Alagoas</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="py-2 px-4 font-bold text-slate-950">Escola Estadual Aurelina Palmeira</td>
+                  <td class="py-2 px-4 font-medium text-slate-800">Rede Estadual – Alagoas</td>
+                </tr>
+                <tr class="bg-slate-100">
+                  <td class="py-2 px-4 font-bold text-slate-950">Escola Estadual Onélia Campelo</td>
+                  <td class="py-2 px-4 font-medium text-slate-800">Rede Estadual – Alagoas</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="py-2 px-4 font-bold text-slate-950">Escola Municipal Maria Araújo Lobo</td>
+                  <td class="py-2 px-4 font-medium text-slate-800">Marechal Deodoro / AL</td>
+                </tr>
+                <tr class="bg-slate-100">
+                  <td class="py-2 px-4 font-bold text-slate-950">Rede Municipal de Ensino (incl. E.M. Ronalço dos Anjos)</td>
+                  <td class="py-2 px-4 font-medium text-slate-800">Prefeitura de Pão de Açúcar / AL</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="py-2 px-4 font-bold text-slate-950">Colégio Santíssimo Sacramento</td>
+                  <td class="py-2 px-4 font-medium text-slate-800">Parceria Educacional (2024/2025) – Maceió / AL</td>
+                </tr>
+                <tr class="bg-slate-100">
+                  <td class="py-2 px-4 font-bold text-slate-950">Projeto Social Lar das Meninas</td>
+                  <td class="py-2 px-4 font-medium text-slate-800">Atuação Social e Comunitária – Maceió / AL</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 items-center">
+            <div class="photo-frame"><img src="images/portfolio/04_experiencias/pag04_foto01.jpg" alt="Aulas em Escolas 1" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+            <div class="photo-frame"><img src="images/portfolio/04_experiencias/pag04_foto02.jpg" alt="Aulas em Escolas 2" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+            <div class="photo-frame"><img src="images/portfolio/04_experiencias/pag04_foto03.jpg" alt="Aulas em Escolas 3" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+            <div class="photo-frame"><img src="images/portfolio/05_experiencias/pag05_foto01.jpg" alt="Aulas em Escolas 4" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+            <div class="photo-frame"><img src="images/portfolio/05_experiencias/pag05_foto02.jpg" alt="Aulas em Escolas 5" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+            <div class="photo-frame"><img src="images/portfolio/05_experiencias/pag05_foto03.jpg" alt="Aulas em Escolas 6" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+          </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SECTION 05: PROJETOS DESTACADOS E PARCERIAS           -->
+        <!-- ===================================================== -->
+        <section id="sec-projetos" class="space-y-6 page-break-before scroll-mt-24">
+          <div class="section-banner pl-4 py-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--secondary);">05 • Impacto Social &amp; Educacional</span>
+            <h2 class="text-xl sm:text-2xl doc-heading">PROJETOS DESTACADOS E PARCERIAS</h2>
+          </div>
+
+          <!-- SESC -->
+          <div class="rounded-2xl border-2 border-slate-300 p-5 space-y-3 bg-white shadow-sm">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md text-white" style="background-color: var(--secondary);">
+                Julho de 2024 • Maceió / AL
+              </span>
+              <h3 class="text-lg doc-heading mt-1.5">Sesc Saúde e Esportes nas Escolas</h3>
+            </div>
+            <p class="text-sm doc-text">
+              Realizado durante quatro semanas nas modalidades xadrez e damas em <strong class="text-slate-950">seis escolas públicas de Maceió</strong>, atendendo <strong class="text-slate-950">mais de 100 crianças</strong> que aprenderam os fundamentos dos jogos de tabuleiro. As aulas foram ministradas pelo CEXM com sua equipe de cinco instrutores.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 items-center">
+              <div class="photo-frame"><img src="images/portfolio/08_sesc/pag08_foto01.jpg" alt="Sesc 1" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+              <div class="photo-frame"><img src="images/portfolio/08_sesc/pag08_foto02.jpg" alt="Sesc 2" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+              <div class="photo-frame"><img src="images/portfolio/08_sesc/pag08_foto03.jpg" alt="Sesc 3" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+              <div class="photo-frame"><img src="images/portfolio/08_sesc/pag08_foto04.jpg" alt="Sesc 4" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+              <div class="photo-frame"><img src="images/portfolio/08_sesc/pag08_foto06.jpg" alt="Sesc 5" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+              <div class="photo-frame"><img src="images/portfolio/08_sesc/pag08_foto07.jpg" alt="Sesc 6" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+              <div class="photo-frame"><img src="images/portfolio/08_sesc/pag08_foto08.jpg" alt="Sesc 7" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+              <div class="photo-frame"><img src="images/portfolio/08_sesc/pag08_foto09.jpg" alt="Sesc 8" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+              <div class="photo-frame"><img src="images/portfolio/08_sesc/pag08_foto10.jpg" alt="Sesc 9" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+            </div>
+          </div>
+
+          <!-- Xadrez na Praça Santo Eduardo -->
+          <div class="rounded-2xl border-2 border-slate-300 p-5 space-y-3 bg-white shadow-sm">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md" style="background-color: var(--accent); color: var(--primary);">
+                4 de Janeiro a 8 de Agosto de 2023 • Maceió / AL
+              </span>
+              <h3 class="text-lg doc-heading mt-1.5">Xadrez na Praça do Santo Eduardo</h3>
+            </div>
+            <p class="text-sm doc-text">
+              Projeto comunitário realizado duas tardes por semana ao longo de sete meses na Praça do Santo Eduardo, atraindo grande público interessado em aprender e praticar xadrez gratuitamente. Organização conduzida por <strong class="text-slate-950">Rafael Ferreira</strong> e <strong class="text-slate-950">Graziela Garcia</strong>.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 items-center">
+              <div class="photo-frame"><img src="images/portfolio/07_xadrez_na_praca/pag07_foto01.jpg" alt="Praça Santo Eduardo 1" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+              <div class="photo-frame"><img src="images/portfolio/07_xadrez_na_praca/pag07_foto02.jpg" alt="Praça Santo Eduardo 2" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+              <div class="photo-frame"><img src="images/portfolio/07_xadrez_na_praca/pag07_foto03.jpg" alt="Praça Santo Eduardo 3" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+              <div class="photo-frame"><img src="images/portfolio/07_xadrez_na_praca/pag07_foto04.jpg" alt="Praça Santo Eduardo 4" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+            </div>
+          </div>
+
+          <!-- Colégio Santíssimo Sacramento -->
+          <div class="rounded-2xl border-2 border-slate-300 p-5 space-y-3 bg-white shadow-sm">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md text-white" style="background-color: var(--secondary);">
+                Parceria Educacional • 2024 / 2025 • Maceió / AL
+              </span>
+              <h3 class="text-lg doc-heading mt-1.5">Colégio Santíssimo Sacramento</h3>
+            </div>
+            <p class="text-sm doc-text">
+              Programa regular de aulas de xadrez ministradas no Colégio Santíssimo Sacramento pela instrutora <strong class="text-slate-950">Graziela Garcia</strong>, integrando o jogo à formação cognitiva dos estudantes.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 items-center">
+              <div class="photo-frame"><img src="images/portfolio/13_colegio_santissimo/pag13_foto01.jpg" alt="Santíssimo 1" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+              <div class="photo-frame"><img src="images/portfolio/13_colegio_santissimo/pag13_foto02.jpg" alt="Santíssimo 2" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+              <div class="photo-frame"><img src="images/portfolio/13_colegio_santissimo/pag13_foto03.jpg" alt="Santíssimo 3" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+              <div class="photo-frame"><img src="images/portfolio/13_colegio_santissimo/pag13_foto04.jpg" alt="Santíssimo 4" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SECTION 06: TORNEIOS, OFICINAS, ARBITRAGEM E PALESTRAS -->
+        <!-- ===================================================== -->
+        <section id="sec-torneios" class="space-y-6 page-break-before scroll-mt-24">
+          <div class="section-banner pl-4 py-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--secondary);">06 • Realizações &amp; Eventos Oficiais</span>
+            <h2 class="text-xl sm:text-2xl doc-heading">TORNEIOS, OFICINAS, ARBITRAGEM E PALESTRAS</h2>
+          </div>
+
+          <!-- I Torneio da Justiça Alagoana -->
+          <div class="rounded-2xl border-2 border-slate-300 p-5 space-y-3 bg-slate-50">
+            <div>
+              <span class="text-xs font-extrabold uppercase" style="color: var(--secondary);">2024 • Poder Judiciário</span>
+              <h3 class="text-base sm:text-lg doc-heading">I Torneio de Xadrez da Justiça Alagoana</h3>
+            </div>
+            <p class="text-sm doc-text">
+              Primeiro torneio do Judiciário alagoano, incluindo palestra sobre noções de regras e torneios. Promovido pelo Poder Judiciário de Alagoas com organização e arbitragem de <strong class="text-slate-950">Rafael Ferreira</strong> pelo CEXM.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 items-center">
+              <div class="photo-frame"><img src="images/portfolio/10_torneio_justica/pag10_foto01.jpg" alt="Justiça Alagoana 1" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+              <div class="photo-frame"><img src="images/portfolio/10_torneio_justica/pag10_foto02.jpg" alt="Justiça Alagoana 2" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+              <div class="photo-frame"><img src="images/portfolio/10_torneio_justica/pag10_foto03.jpg" alt="Justiça Alagoana 3" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+              <div class="photo-frame"><img src="images/portfolio/10_torneio_justica/pag10_foto04.jpg" alt="Justiça Alagoana 4" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+            </div>
+          </div>
+
+          <!-- JUFS UFAL -->
+          <div class="rounded-2xl border-2 border-slate-300 p-5 space-y-3 bg-slate-50">
+            <div>
+              <span class="text-xs font-extrabold uppercase" style="color: var(--secondary);">2024 • UFAL (Instituto de Matemática)</span>
+              <h3 class="text-base sm:text-lg doc-heading">JUFS — Jogos das Universidades Federais</h3>
+            </div>
+            <p class="text-sm doc-text">
+              Competição sediada pela UFAL (Instituto de Matemática) reunindo <strong class="text-slate-950">40 jogadores</strong> de Alagoas, Sergipe e Pernambuco nas modalidades Equipes, Blitz e Clássico. Promoção de David Matheus e arbitragem de <strong class="text-slate-950">Rafael Ferreira</strong> pelo CEXM.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 items-center">
+              <div class="photo-frame"><img src="images/portfolio/11_arbitragem_ufal/pag11_foto01.jpg" alt="JUFS UFAL 1" class="img-fit-contain" onerror="this.parentElement.style.display='none'" /></div>
+              <div class="photo-frame"><img src="images/portfolio/11_arbitragem_ufal/pag11_foto02.jpg" alt="JUFS UF

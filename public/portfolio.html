@@ -1,348 +1,109 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfólio Institucional — CEXM &amp; Chessveja</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<!-- INÍCIO DO CÓDIGO DA ABA PORTFÓLIO (CEXM) -->
+<div id="cexm-portfolio-container" style="width: 100%; max-width: 1100px; margin: 0 auto; padding: 16px 0; font-family: 'Inter', system-ui, -apple-system, sans-serif;">
   <style>
-    :root {
-      --bg-dark: #0D0D0D;
-      --bg-surface: #161616;
-      --gold: #C9A227;
-      --gold-light: #E2BE4B;
-      --ivory: #F5F0E8;
-      --crimson: #C0392B;
-      --crimson-hover: #A93226;
-      --border-subtle: rgba(201, 162, 39, 0.28);
+    #cexm-portfolio-container .cexm-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #141414;
+      border: 1px solid rgba(201, 162, 39, 0.35);
+      border-radius: 12px;
+      padding: 14px 20px;
+      margin-bottom: 16px;
+      color: #F5F0E8;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: "Inter", sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--ivory);
-      min-height: 100vh;
+    #cexm-portfolio-container .cexm-toolbar-title {
       display: flex;
       flex-direction: column;
+      gap: 2px;
     }
-
-    /* Cabeçalho / Navegação do Site */
-    .site-header {
-      background-color: rgba(13, 13, 13, 0.96);
-      border-bottom: 1px solid var(--border-subtle);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(8px);
+    #cexm-portfolio-container .cexm-toolbar-title strong {
+      font-size: 16px;
+      color: #C9A227;
+      letter-spacing: 0.02em;
     }
-
-    .nav-container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 14px 20px;
+    #cexm-portfolio-container .cexm-toolbar-title span {
+      font-size: 12px;
+      color: #CBD5E1;
+    }
+    #cexm-portfolio-container .cexm-toolbar-actions {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
       gap: 10px;
-      text-decoration: none;
-      color: var(--ivory);
     }
-
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1.5px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold);
-      font-size: 18px;
-      font-weight: 800;
-      background: var(--bg-surface);
-    }
-
-    .brand-title {
-      font-family: "Cinzel", Georgia, serif;
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.06em;
-      color: var(--gold);
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
-      color: rgba(245, 240, 232, 0.75);
-      display: block;
-      letter-spacing: 0.04em;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .nav-link {
-      text-decoration: none;
-      color: var(--ivory);
-      font-size: 0.875rem;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 8px;
-      transition: all 0.2s ease;
-      border: 1px solid transparent;
-    }
-
-    .nav-link:hover {
-      color: var(--gold);
-      border-color: var(--border-subtle);
-      background-color: rgba(201, 162, 39, 0.08);
-    }
-
-    .nav-link.active {
-      background-color: var(--gold);
-      color: var(--bg-dark);
-      font-weight: 700;
-    }
-
-    /* Barra de Ferramentas do Portfólio */
-    .portfolio-toolbar {
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 12px 20px;
-    }
-
-    .toolbar-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .portfolio-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .badge-institucional {
-      background-color: rgba(201, 162, 39, 0.15);
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .portfolio-label {
-      font-family: "Cinzel", Georgia, serif;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--ivory);
-    }
-
-    .toolbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-action {
+    #cexm-portfolio-container .cexm-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 0.82rem;
+      padding: 10px 16px;
+      border-radius: 9999px;
+      font-size: 13px;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
-      transition: all 0.2s ease;
-      border: 1px solid transparent;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      border: none;
     }
-
-    .btn-outline-gold {
-      background-color: transparent;
-      color: var(--gold);
-      border-color: var(--gold);
+    #cexm-portfolio-container .cexm-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
     }
-
-    .btn-outline-gold:hover {
-      background-color: rgba(201, 162, 39, 0.14);
-      color: var(--gold-light);
+    #cexm-portfolio-container .cexm-btn-gold {
+      background: #C9A227;
+      color: #0B1D3A;
     }
-
-    .btn-crimson {
-      background-color: var(--crimson);
-      color: #FFFFFF;
-      border-color: var(--crimson);
+    #cexm-portfolio-container .cexm-btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      color: #F5F0E8;
+      border: 1px solid rgba(201, 162, 39, 0.45);
     }
-
-    .btn-crimson:hover {
-      background-color: var(--crimson-hover);
-    }
-
-    /* Área de Exibição do Documento A4 */
-    .viewer-wrapper {
-      flex: 1;
+    #cexm-portfolio-container .cexm-frame-wrapper {
       width: 100%;
-      background-color: #CBD5E1;
-      display: flex;
-      flex-direction: column;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(201, 162, 39, 0.25);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      background: #E2E8F0;
     }
-
-    .portfolio-iframe {
+    #cexm-portfolio-container iframe {
       width: 100%;
-      flex: 1;
-      min-height: calc(100vh - 130px);
+      height: 85vh;
+      min-height: 750px;
       border: none;
       display: block;
-      background-color: #CBD5E1;
     }
-
-    /* Rodapé Compacto */
-    .site-footer {
-      background-color: var(--bg-dark);
-      border-top: 1px solid var(--border-subtle);
-      padding: 14px 20px;
-      text-align: center;
-      font-size: 0.78rem;
-      color: rgba(245, 240, 232, 0.7);
-    }
-
-    .site-footer strong {
-      color: var(--gold);
-    }
-
     @media (max-width: 640px) {
-      .nav-container {
-        justify-content: center;
-        text-align: center;
-      }
-      .toolbar-inner {
-        justify-content: center;
-        text-align: center;
-      }
-      .portfolio-iframe {
-        min-height: calc(100vh - 175px);
+      #cexm-portfolio-container iframe {
+        height: 75vh;
+        min-height: 580px;
       }
     }
   </style>
-</head>
-<body>
 
-  <!-- Cabeçalho Principal -->
-  <header class="site-header">
-    <div class="nav-container">
-      <a href="index.html" class="brand">
-        <div class="brand-icon">♞</div>
-        <div>
-          <span class="brand-title">CHESSVEJA • CEXM</span>
-          <span class="brand-sub">Clube Escola de Xadrez de Maceió</span>
-        </div>
+  <div class="cexm-toolbar">
+    <div class="cexm-toolbar-title">
+      <strong>Portfólio Institucional — CEXM</strong>
+      <span>Clube Escola de Xadrez de Maceió • Documento Oficial</span>
+    </div>
+    <div class="cexm-toolbar-actions">
+      <button type="button" class="cexm-btn cexm-btn-gold" onclick="const frame = document.getElementById('cexmPortfolioFrame'); frame.contentWindow.focus(); frame.contentWindow.print();">
+        🖨️ Imprimir / Salvar PDF
+      </button>
+      <a href="/portfolio-cexm-pronto.html" target="_blank" rel="noopener noreferrer" class="cexm-btn cexm-btn-outline">
+        ⛶ Abrir em Tela Cheia
       </a>
-
-      <nav class="nav-links" aria-label="Navegação principal">
-        <a href="index.html" class="nav-link">Início</a>
-        <a href="index.html#aulas" class="nav-link">Aulas</a>
-        <a href="index.html#diagnostico" class="nav-link">Diagnóstico IA</a>
-        <a href="portfolio.html" class="nav-link active">Portfólio</a>
-        <a href="index.html#contato" class="nav-link">Contato</a>
-      </nav>
     </div>
-  </header>
+  </div>
 
-  <!-- Barra de Controles do Portfólio -->
-  <section class="portfolio-toolbar">
-    <div class="toolbar-inner">
-      <div class="portfolio-info">
-        <span class="badge-institucional">2023 – 2026</span>
-        <h1 class="portfolio-label">Portfólio Institucional — Clube Escola de Xadrez de Maceió (CEXM)</h1>
-      </div>
-
-      <div class="toolbar-actions">
-        <a id="btnOpenFull" href="/portfolio-cexm-pronto%20atualizado.html" target="_blank" rel="noopener noreferrer" class="btn-action btn-outline-gold">
-          Abrir em Tela Cheia ↗
-        </a>
-        <button type="button" id="btnPrintDoc" class="btn-action btn-crimson">
-          Imprimir / Salvar PDF
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Incorporação do Novo Portfólio HTML -->
-  <main class="viewer-wrapper">
+  <div class="cexm-frame-wrapper">
     <iframe
-      id="portfolioFrame"
-      class="portfolio-iframe"
-      src="/portfolio-cexm-pronto%20atualizado.html"
+      id="cexmPortfolioFrame"
+      src="/portfolio-cexm-pronto.html"
       title="Portfólio Institucional — Clube Escola de Xadrez de Maceió (CEXM)"
-      loading="eager">
+      loading="lazy">
     </iframe>
-  </main>
-
-  <!-- Rodapé -->
-  <footer class="site-footer">
-    <strong>Chessveja</strong> &amp; <strong>CEXM — Clube Escola de Xadrez de Maceió</strong> • Maceió, Alagoas, Brasil
-  </footer>
-
-  <script>
-    (function () {
-      const primaryPath = "/portfolio-cexm-pronto%20atualizado.html";
-      const fallbackPath = "./public/portfolio-cexm-pronto%20atualizado.html";
-      const iframe = document.getElementById("portfolioFrame");
-      const openBtn = document.getElementById("btnOpenFull");
-      const printBtn = document.getElementById("btnPrintDoc");
-
-      // Verifica automaticamente a rota publicada na Vercel (/ ou /public/)
-      fetch(primaryPath, { method: "HEAD" })
-        .then(function (res) {
-          if (!res.ok) {
-            iframe.src = fallbackPath;
-            openBtn.href = fallbackPath;
-          }
-        })
-        .catch(function () {
-          iframe.src = fallbackPath;
-          openBtn.href = fallbackPath;
-        });
-
-      // Aciona a impressão do documento A4 incorporado
-      printBtn.addEventListener("click", function () {
-        try {
-          iframe.contentWindow.focus();
-          iframe.contentWindow.print();
-        } catch (e) {
-          window.open(openBtn.href, "_blank");
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
+  </div>
+</div>
+<!-- FIM DO CÓDIGO DA ABA PORTFÓLIO (CEXM) -->

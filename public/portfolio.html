@@ -1,916 +1,274 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfólio 2026 | Chessveja — Rafael Ferreira &amp; CEXM</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+<!-- ========================================================= -->
+<!-- ABA PORTFÓLIO — CEXM (SUBSTITUIR CONTEÚDO DA ABA)         -->
+<!-- ========================================================= -->
+<div id="aba-portfolio-cexmx-wrapper" class="cexmx-portfolio-scope">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
   <style>
-    :root {
-      --bg-primary: #0D0D0D;
-      --bg-elevated: #151515;
-      --bg-card: #1B1B1B;
-      --bg-card-hover: #222222;
-      --gold: #C9A227;
-      --gold-light: #E2BE42;
-      --gold-soft: rgba(201, 162, 39, 0.14);
-      --cream: #F5F0E8;
-      --muted: #B8B0A2;
-      --crimson: #C0392B;
-      --crimson-soft: rgba(192, 57, 43, 0.16);
-      --border: rgba(201, 162, 39, 0.24);
-      --shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
-      --radius: 16px;
+    .cexmx-portfolio-scope {
+      --primary: #e13122;
+      --secondary: #12b9e6;
+      --accent: #e63220;
+      --ink-heading: #0F172A;
+      --ink-body: #1E293B;
+      font-family: "Inter", sans-serif;
+      background-color: #CBD5E1;
+      color: var(--ink-body);
+      padding: 24px 12px;
+      border-radius: 12px;
     }
 
-    * {
+    .cexmx-portfolio-scope * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg-primary);
-      color: var(--cream);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    .cexmx-portfolio-scope .font-display {
+      font-family: "Cinzel", Georgia, serif;
     }
 
-    img {
-      display: block;
+    .cexmx-portfolio-scope .doc-heading {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .cexmx-portfolio-scope .doc-text {
+      color: #1E293B;
+      line-height: 1.65;
+    }
+
+    .cexmx-portfolio-scope .doc-caption {
+      color: #1E293B;
+      font-weight: 600;
+    }
+
+    .cexmx-portfolio-scope .a4-sheet {
+      width: 210mm;
       max-width: 100%;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    .portfolio-header {
-      background: linear-gradient(180deg, rgba(27, 27, 27, 0.98) 0%, rgba(13, 13, 13, 0.96) 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 44px 0 36px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .portfolio-header::before {
-      content: "";
-      position: absolute;
-      inset: -120px auto auto 50%;
-      transform: translateX(-50%);
-      width: 760px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(201, 162, 39, 0.14) 0%, rgba(192, 57, 43, 0.05) 45%, transparent 72%);
-      pointer-events: none;
-    }
-
-    .header-inner {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    .header-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--gold-soft);
-      border: 1px solid var(--border);
-      color: var(--gold-light);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-      cursor: pointer;
-      border: 1px solid transparent;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
-      color: #0D0D0D;
-      font-weight: 700;
-    }
-
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.02);
-      border-color: var(--border);
-      color: var(--cream);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--gold);
-      color: var(--gold-light);
-    }
-
-    .hero-title {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: clamp(2rem, 4.4vw, 3.25rem);
-      font-weight: 800;
-      line-height: 1.18;
-      color: var(--cream);
-      max-width: 860px;
-    }
-
-    .hero-title span {
-      color: var(--gold-light);
-    }
-
-    .hero-subtitle {
-      color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 780px;
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 16px;
-      margin-top: 8px;
-    }
-
-    .metric-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .metric-value {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: var(--gold-light);
-      line-height: 1.15;
-    }
-
-    .metric-label {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-top: 6px;
-    }
-
-    .filter-section {
-      padding: 28px 0 12px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(13, 13, 13, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(201, 162, 39, 0.12);
-    }
-
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .filter-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .filter-btn {
-      background: var(--bg-card);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-btn:hover {
-      color: var(--cream);
-      border-color: var(--gold);
-    }
-
-    .filter-btn.active {
-      background: var(--gold);
-      color: #0D0D0D;
-      border-color: var(--gold);
-    }
-
-    .filter-note {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .section-block {
-      padding: 44px 0;
-    }
-
-    .section-heading {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .section-title {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: clamp(1.45rem, 2.6vw, 2rem);
-      color: var(--cream);
-    }
-
-    .section-title::after {
-      content: "";
-      display: block;
-      width: 64px;
-      height: 3px;
-      background: linear-gradient(90deg, var(--gold), var(--crimson));
-      margin-top: 8px;
-      border-radius: 2px;
-    }
-
-    .section-desc {
-      color: var(--muted);
-      font-size: 0.95rem;
-      max-width: 540px;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 24px;
-    }
-
-    .portfolio-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow);
-      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
-    }
-
-    .portfolio-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold-light);
-      background: var(--bg-card-hover);
-    }
-
-    .portfolio-card.hidden-card {
-      display: none;
-    }
-
-    .card-media {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      background: #101010;
-      overflow: hidden;
-      border-bottom: 1px solid rgba(201, 162, 39, 0.16);
-    }
-
-    .card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease;
-    }
-
-    .portfolio-card:hover .card-media img {
-      transform: scale(1.04);
-    }
-
-    .card-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(13, 13, 13, 0.88);
-      border: 1px solid var(--border);
-      color: var(--gold-light);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 5px 11px;
-      border-radius: 999px;
-      backdrop-filter: blur(6px);
-    }
-
-    .card-tag.crimson-tag {
-      border-color: rgba(192, 57, 43, 0.55);
-      color: #F28B82;
-    }
-
-    .card-body {
-      padding: 20px 22px 22px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 10px;
-    }
-
-    .card-meta {
-      font-size: 0.82rem;
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    .card-title {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 1.18rem;
-      color: var(--cream);
-      line-height: 1.3;
-    }
-
-    .card-text {
-      color: var(--muted);
-      font-size: 0.93rem;
-      flex: 1;
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 12px;
-      margin-top: 6px;
-      border-top: 1px solid rgba(245, 240, 232, 0.08);
-    }
-
-    .card-link {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--gold-light);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .card-link:hover {
-      text-decoration: underline;
-    }
-
-    .zoom-btn {
-      background: rgba(201, 162, 39, 0.12);
-      border: 1px solid var(--border);
-      color: var(--cream);
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .zoom-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold-light);
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-    }
-
-    .gallery-item {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      aspect-ratio: 4 / 3;
-      cursor: pointer;
-    }
-
-    .gallery-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease;
-    }
-
-    .gallery-item:hover img {
-      transform: scale(1.05);
-    }
-
-    .gallery-caption {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 28px 14px 12px;
-      background: linear-gradient(180deg, transparent 0%, rgba(13, 13, 13, 0.94) 100%);
-      font-size: 0.84rem;
-      color: var(--cream);
-      font-weight: 600;
-    }
-
-    .cta-box {
-      background: linear-gradient(135deg, #1A160C 0%, #1B1B1B 52%, #241210 100%);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px 28px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .cta-box h2 {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: clamp(1.4rem, 2.5vw, 2rem);
-      color: var(--gold-light);
-      margin-bottom: 8px;
-    }
-
-    .cta-box p {
-      color: var(--muted);
-      max-width: 620px;
-    }
-
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.88);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox-content {
-      max-width: 920px;
-      width: 100%;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
-    }
-
-    .lightbox-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 20px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .lightbox-title {
-      font-weight: 700;
-      color: var(--gold-light);
-      font-size: 0.98rem;
-    }
-
-    .lightbox-close {
-      background: var(--crimson-soft);
-      border: 1px solid rgba(192, 57, 43, 0.5);
-      color: var(--cream);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .lightbox-img-wrap {
-      background: #090909;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      max-height: 75vh;
-    }
-
-    .lightbox-img-wrap img {
-      max-height: 75vh;
-      width: auto;
-      max-width: 100%;
-      object-fit: contain;
-    }
-
-    .helper-note {
-      margin-top: 18px;
-      padding: 14px 18px;
+      background: #FFFFFF;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
       border-radius: 12px;
-      background: rgba(201, 162, 39, 0.08);
-      border: 1px dashed rgba(201, 162, 39, 0.35);
-      color: var(--muted);
-      font-size: 0.86rem;
+      overflow: hidden;
     }
 
-    .helper-note strong {
-      color: var(--gold-light);
+    .cexmx-portfolio-scope .a4-cover {
+      min-height: 296mm;
+      background: linear-gradient(150deg, var(--primary) 0%, #0E2B52 55%, var(--secondary) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
     }
 
-    @media (max-width: 640px) {
-      .cards-grid {
-        grid-template-columns: 1fr;
+    .cexmx-portfolio-scope .chess-grid-overlay {
+      background-image:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.035) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.035) 75%);
+      background-size: 36px 36px;
+      background-position: 0 0, 0 18px, 18px -18px, -18px 0;
+    }
+
+    .cexmx-portfolio-scope .section-banner {
+      border-left: 5px solid var(--accent);
+      background: linear-gradient(90deg, rgba(11, 34, 64, 0.07) 0%, rgba(11, 34, 64, 0.01) 100%);
+    }
+
+    .cexmx-portfolio-scope .avoid-break,
+    .cexmx-portfolio-scope .photo-frame {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .cexmx-portfolio-scope .photo-frame {
+      background-color: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cexmx-portfolio-scope .img-fit-contain {
+      width: 100%;
+      height: auto;
+      max-height: 310px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .cexmx-portfolio-scope .img-fit-cover {
+      width: 100%;
+      height: 245px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cexmx-portfolio-scope .portrait-fit-contain {
+      width: 100%;
+      height: auto;
+      max-height: 290px;
+      object-fit: contain;
+      background: #F8FAFC;
+      display: block;
+    }
+
+    .cexmx-portfolio-scope .portrait-fit-cover {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cexmx-portfolio-scope .cover-photo-contain {
+      width: 100%;
+      height: 155px;
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 4px;
+      display: block;
+    }
+
+    .cexmx-portfolio-scope .cover-photo-cover {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cexmx-portfolio-scope .btn-print-float {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 9999px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
       }
-      .portfolio-header {
-        padding: 32px 0 28px;
+
+      body {
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .cexmx-portfolio-scope {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+      }
+
+      .cexmx-portfolio-scope .btn-print-float {
+        display: none !important;
+      }
+
+      .cexmx-portfolio-scope .a4-sheet {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+
+      .cexmx-portfolio-scope .a4-cover {
+        min-height: 271mm !important;
+        height: 271mm !important;
+        page-break-after: always;
+        break-after: page;
+        border-radius: 0 !important;
+      }
+
+      .cexmx-portfolio-scope .page-break-before {
+        page-break-before: always;
+        break-before: page;
       }
     }
   </style>
-</head>
-<body>
 
-  <header class="portfolio-header">
-    <div class="container header-inner">
-      <div class="header-top">
-        <span class="brand-badge">♟ Portfólio Oficial • Atualização 2026</span>
-        <div class="header-actions">
-          <a href="#projetos-2026" class="btn btn-gold">Ver Marcos de 2026</a>
-          <a href="#galeria-fotos" class="btn btn-outline">Galeria de Fotos</a>
+  <div class="flex justify-end mb-4">
+    <button type="button" class="btn-print-float" onclick="window.print()">
+      Imprimir / Salvar PDF
+    </button>
+  </div>
+
+  <div id="portfolioRoot" class="a4-sheet rounded-none sm:rounded-xl overflow-hidden">
+    <!-- ========================================================= -->
+    <!-- COVER PAGE                                                -->
+    <!-- ========================================================= -->
+    <section class="a4-cover chess-grid-overlay text-white p-8 sm:p-14">
+      <!-- Cover Top Bar -->
+      <div class="flex items-center justify-between border-b border-white/25 pb-5">
+        <div class="flex items-center gap-3">
+          <span class="px-3.5 py-1 rounded-full text-xs font-extrabold tracking-widest uppercase" style="background-color: var(--accent); color: #FFFFFF;">
+            Portfólio Institucional
+          </span>
+          <span class="text-xs font-semibold text-white tracking-wider uppercase hidden sm:inline">
+            Maceió • Alagoas • Brasil
+          </span>
+        </div>
+        <div class="text-right text-xs font-bold text-white">
+          Edição Institucional • 2023 – 2026
         </div>
       </div>
 
-      <div>
-        <h1 class="hero-title">
-          Ensino de Xadrez, Comunidade &amp; Tecnologia <span>Chessveja 2026</span>
+      <!-- Cover Center Hero -->
+      <div class="my-auto py-8 flex flex-col items-center text-center">
+        <!-- Brand Logo Display -->
+        <div class="mb-7">
+          <div id="defaultCoverLogo" class="w-40 h-40 sm:w-44 sm:h-44 rounded-3xl p-4 flex flex-col items-center justify-center shadow-2xl border-2 hidden" style="background-color: rgba(255,255,255,0.08); border-color: var(--accent);">
+            <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28">
+              <path d="M60 8 L104 24 V60 C104 88 84 106 60 114 C36 106 16 88 16 60 V24 L60 8 Z" fill="#0B2240" stroke="#D4AF37" stroke-width="4"></path>
+              <path d="M42 86 H78 L75 78 H45 L42 86 Z M46 75 H74 L70 58 C76 53 81 45 79 36 C77 29 70 25 63 25 L59 20 L55 26 C47 28 41 36 42 46 C43 51 47 54 52 55 L46 75 Z" fill="#D4AF37"></path>
+              <circle cx="54" cy="37" r="2.5" fill="#0B2240"></circle>
+            </svg>
+            <span class="font-display font-extrabold text-xl tracking-widest mt-1" style="color: var(--accent);">CEXM</span>
+          </div>
+
+          <!-- Substitua o src abaixo pela URL da imagem ou base64 completo do logotipo do CEXM -->
+          <img
+            id="uploadedCoverLogo"
+            src=""
+            alt="Logotipo do Clube Escola de Xadrez de Maceió (CEXM)"
+            class="w-40 h-40 sm:w-44 sm:h-44 rounded-3xl object-contain bg-white/10 p-3 shadow-2xl border-2"
+            style="border-color: var(--accent);"
+          />
+        </div>
+
+        <p class="text-xs sm:text-sm font-bold tracking-[0.25em] uppercase text-white/90 mb-3">
+          Clube Escola de Xadrez de Maceió
+        </p>
+
+        <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-wide leading-tight max-w-2xl mb-4">
+          Portfólio Institucional
         </h1>
-        <p class="hero-subtitle">
-          Trajetória de Rafael Ferreira e do <strong>CEXM (Clube Escola de Xadrez Maceió)</strong> na formação de alunos, torneios presenciais e online, projetos escolares, canais digitais e ferramentas web em Maceió/AL.
+
+        <p class="text-sm sm:text-base text-white/90 max-w-xl leading-relaxed">
+          Formação cidadã, educação escolar, projetos comunitários e fomento ao xadrez em Maceió e Alagoas.
         </p>
       </div>
 
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <div class="metric-value">20+ Anos</div>
-          <div class="metric-label">Experiência como instrutor de xadrez</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-value">300+ Alunos</div>
-          <div class="metric-label">Formados em mais de 20 escolas</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-value">6.700+</div>
-          <div class="metric-label">Inscritos no canal @chessveja</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-value">2026</div>
-          <div class="metric-label">Copas na Praça, Escolas CEXM &amp; Web Apps</div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <nav class="filter-section" aria-label="Filtrar projetos do portfólio">
-    <div class="container filter-bar">
-      <div class="filter-buttons" role="tablist">
-        <button type="button" class="filter-btn active" data-filter="all">Todos (2026)</button>
-        <button type="button" class="filter-btn" data-filter="torneios">Torneios &amp; Praça</button>
-        <button type="button" class="filter-btn" data-filter="escolas">Escolas &amp; CEXM</button>
-        <button type="button" class="filter-btn" data-filter="tech">Apps &amp; Ferramentas Web</button>
-        <button type="button" class="filter-btn" data-filter="midia">Conteúdo &amp; Mídia</button>
-      </div>
-      <span class="filter-note">Clique em qualquer foto para ampliar</span>
-    </div>
-  </nav>
-
-  <main>
-    <section id="projetos-2026" class="section-block">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <h2 class="section-title">Destaques &amp; Realizações de 2026</h2>
-          </div>
-          <p class="section-desc">
-            Ações comunitárias em Maceió, formação escolar, circuitos online e soluções digitais desenvolvidas para o ecossistema Chessveja.
-          </p>
-        </div>
-
-        <div class="cards-grid">
-          <article class="portfolio-card" data-category="torneios">
-            <div class="card-media">
-              <img
-                src="https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
-                alt="Tabuleiro de xadrez em evento na Praça do Renasce Salgadinho"
-                loading="lazy"
-              />
-              <span class="card-tag">Torneios &amp; Praça</span>
-            </div>
-            <div class="card-body">
-              <div class="card-meta">Setembro de 2026 • Maceió / AL</div>
-              <h3 class="card-title">1ª Copa de Xadrez na Praça Renasce Salgadinho &amp; Copa Kids</h3>
-              <p class="card-text">
-                Organização e realização da 1ª Copa de Xadrez na Praça Renasce Salgadinho (05/09/2026) e da 1ª Copa Kids, fortalecendo o projeto regular <strong>Xadrez na Praça</strong> às terças, quintas e sábados.
-              </p>
-              <div class="card-footer">
-                <span class="card-link">Xadrez na Praça • Maceió</span>
-                <button type="button" class="zoom-btn" data-title="1ª Copa de Xadrez na Praça Renasce Salgadinho &amp; Copa Kids">Ampliar foto</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="portfolio-card" data-category="escolas">
-            <div class="card-media">
-              <img
-                src="https://images.unsplash.com/photo-1580541832626-2a7131ee809f?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
-                alt="Peças de xadrez em atividade educacional escolar"
-                loading="lazy"
-              />
-              <span class="card-tag crimson-tag">Escolas &amp; CEXM</span>
-            </div>
-            <div class="card-body">
-              <div class="card-meta">Junho – Novembro de 2026 • Rede Pública</div>
-              <h3 class="card-title">Programas Escolares CEXM — Clube Escola de Xadrez Maceió</h3>
-              <p class="card-text">
-                Coordenação e presidência do CEXM na condução de aulas de xadrez em escolas públicas de Maceió (conclusão do ciclo em junho de 2026 e emissão de certificados e declarações aos instrutores em novembro de 2026).
-              </p>
-              <div class="card-footer">
-                <span class="card-link">CEXM • Maceió</span>
-                <button type="button" class="zoom-btn" data-title="Programas Escolares CEXM — Clube Escola de Xadrez Maceió">Ampliar foto</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="portfolio-card" data-category="torneios">
-            <div class="card-media">
-              <img
-                src="https://images.unsplash.com/photo-1560174038-594a62366fd8?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
-                alt="Relógio e peças de xadrez para competições"
-                loading="lazy"
-              />
-              <span class="card-tag">Circuito Online</span>
-            </div>
-            <div class="card-body">
-              <div class="card-meta">Agosto de 2026 • 5 Etapas na Lichess</div>
-              <h3 class="card-title">Circuito Online por Equipes em 5 Etapas</h3>
-              <p class="card-text">
-                Coordenação de circuito por equipes às segundas-feiras na Lichess, com regulamento, emparceiramentos, premiação e transmissão ao vivo em parceria com arbitragem e apoiadores locais.
-              </p>
-              <div class="card-footer">
-                <span class="card-link">Lichess &amp; OBS Live</span>
-                <button type="button" class="zoom-btn" data-title="Circuito Online por Equipes em 5 Etapas (Lichess)">Ampliar foto</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="portfolio-card" data-category="tech">
-            <div class="card-media">
-              <img
-                src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
-                alt="Código e desenvolvimento web em tela de computador"
-                loading="lazy"
-              />
-              <span class="card-tag">Apps &amp; Ferramentas Web</span>
-            </div>
-            <div class="card-body">
-              <div class="card-meta">Junho – Novembro de 2026 • Web &amp; Extensão</div>
-              <h3 class="card-title">Avaliador de Partidas, Diagnóstico IA &amp; Extensão Chrome</h3>
-              <p class="card-text">
-                Desenvolvimento do avaliador web de nível enxadrístico (análise de partidas Blitz do Lichess/Chess.com com relatório em PDF), evolução do portal Chessveja, extensão Diagnóstico do Chessveja e planejamento Chessveja 2027.
-              </p>
-              <div class="card-footer">
-                <a href="https://chessveja-site.vercel.app" target="_blank" rel="noopener noreferrer" class="card-link">Acessar chessveja-site.vercel.app ↗</a>
-                <button type="button" class="zoom-btn" data-title="Avaliador de Partidas, Diagnóstico IA &amp; Extensão Chrome">Ampliar foto</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="portfolio-card" data-category="midia">
-            <div class="card-media">
-              <img
-                src="https://images.unsplash.com/photo-1586165368502-1bad197a6461?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
-                alt="Peças de rei e cavalo no tabuleiro de xadrez"
-                loading="lazy"
-              />
-              <span class="card-tag">Conteúdo &amp; Mídia</span>
-            </div>
-            <div class="card-body">
-              <div class="card-meta">2026 • YouTube, Instagram &amp; Automação</div>
-              <h3 class="card-title">Canal @chessveja, Shorts Educativos &amp; Automação Social</h3>
-              <p class="card-text">
-                Produção de aulas, análises de aberturas e finais, vídeos curtos e fluxo automatizado de publicação de dicas e citações enxadrísticas no Instagram e Facebook.
-              </p>
-              <div class="card-footer">
-                <a href="https://www.youtube.com/@chessveja" target="_blank" rel="noopener noreferrer" class="card-link">Canal @chessveja ↗</a>
-                <button type="button" class="zoom-btn" data-title="Canal @chessveja, Shorts Educativos &amp; Automação Social">Ampliar foto</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="portfolio-card" data-category="escolas">
-            <div class="card-media">
-              <img
-                src="https://images.unsplash.com/photo-1611195974226-a6e9be9aa7e3?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
-                alt="Configuração estratégica de tabuleiro de xadrez"
-                loading="lazy"
-              />
-              <span class="card-tag">Aulas Particulares &amp; Mentoria</span>
-            </div>
-            <div class="card-body">
-              <div class="card-meta">Online &amp; Presencial • Maceió e Brasil</div>
-              <h3 class="card-title">Aulas Personalizadas — Chessveja Aulas de Xadrez</h3>
-              <p class="card-text">
-                Acompanhamento individual e em grupo para iniciantes, jovens e enxadristas em evolução, unindo repertório de aberturas, cálculo tático, psicologia do jogo e finais teóricos.
-              </p>
-              <div class="card-footer">
-                <span class="card-link">Presencial &amp; Online</span>
-                <button type="button" class="zoom-btn" data-title="Aulas Personalizadas — Chessveja Aulas de Xadrez">Ampliar foto</button>
-              </div>
-            </div>
-          </article>
-        </div>
+      <!-- Cover Footer -->
+      <div class="border-t border-white/25 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/85">
+        <span>CEXM • Educação, Cultura e Esporte</span>
+        <span>Maceió — AL</span>
       </div>
     </section>
 
-    <section id="galeria-fotos" class="section-block" style="padding-top: 12px;">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <h2 class="section-title">Galeria Fotográfica</h2>
-          </div>
-          <p class="section-desc">
-            Registros visuais de partidas, torneios, vivências pedagógicas e bastidores digitais.
-          </p>
-        </div>
-
-        <div class="gallery-grid">
-          <div class="gallery-item" data-src="https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" data-title="Xadrez na Praça &amp; Torneios em Maceió">
-            <img src="https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Partida de xadrez em mesa" loading="lazy" />
-            <div class="gallery-caption">Xadrez na Praça &amp; Copas 2026</div>
-          </div>
-
-          <div class="gallery-item" data-src="https://images.unsplash.com/photo-1580541832626-2a7131ee809f?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" data-title="Formação Escolar e Projetos CEXM">
-            <img src="https://images.unsplash.com/photo-1580541832626-2a7131ee809f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Peças de xadrez para ensino" loading="lazy" />
-            <div class="gallery-caption">Escolas &amp; CEXM Maceió</div>
-          </div>
-
-          <div class="gallery-item" data-src="https://images.unsplash.com/photo-1560174038-594a62366fd8?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" data-title="Ritmo de Competição e Relógio">
-            <img src="https://images.unsplash.com/photo-1560174038-594a62366fd8?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Relógio de xadrez e tabuleiro" loading="lazy" />
-            <div class="gallery-caption">Competições &amp; Blitz</div>
-          </div>
-
-          <div class="gallery-item" data-src="https://images.unsplash.com/photo-1586165368502-1bad197a6461?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" data-title="Estratégia, Tática e Finais">
-            <img src="https://images.unsplash.com/photo-1586165368502-1bad197a6461?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Rei e cavalo em posição de xadrez" loading="lazy" />
-            <div class="gallery-caption">Aulas, Aberturas &amp; Finais</div>
-          </div>
-        </div>
-
-        <div class="helper-note">
-          <strong>Dica para suas fotos próprias (Flickr / GitHub):</strong> Se quiser colocar suas fotos reais dos eventos em Maceió ou do Flickr, basta trocar o atributo <code>src="..."</code> de cada imagem pelo link direto da foto hospedada.
-        </div>
-      </div>
-    </section>
-
-    <section class="section-block" style="padding-top: 8px; padding-bottom: 60px;">
-      <div class="container">
-        <div class="cta-box">
-          <div>
-            <h2>Aulas, Escolas, Torneios ou Parcerias em 2026/2027?</h2>
-            <p>
-              Leve o xadrez para sua escola, evento, praça ou rotina de estudos com a metodologia Chessveja e o CEXM.
-            </p>
-          </div>
-          <div class="header-actions">
-            <a href="https://chessveja-site.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Visitar Portal Chessveja</a>
-            <a href="https://www.instagram.com/aulasdexadrezrafaelferreira/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Instagram</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div id="portfolioLightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
-    <div class="lightbox-content">
-      <div class="lightbox-top">
-        <span id="lightboxTitle" class="lightbox-title">Visualização da foto</span>
-        <button type="button" id="lightboxClose" class="lightbox-close">Fechar ✕</button>
-      </div>
-      <div class="lightbox-img-wrap">
-        <img id="lightboxImg" src="" alt="" />
-      </div>
-    </div>
+    <!-- Espaço para as demais páginas/seções do portfólio quando você enviar o restante do arquivo -->
   </div>
-
-  <script>
-    (function () {
-      const filterButtons = document.querySelectorAll('.filter-btn');
-      const cards = document.querySelectorAll('.portfolio-card');
-
-      filterButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-filter');
-
-          filterButtons.forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-
-          cards.forEach((card) => {
-            const category = card.getAttribute('data-category');
-            if (filter === 'all' || category === filter) {
-              card.classList.remove('hidden-card');
-            } else {
-              card.classList.add('hidden-card');
-            }
-          });
-        });
-      });
-
-      const lightbox = document.getElementById('portfolioLightbox');
-      const lightboxImg = document.getElementById('lightboxImg');
-      const lightboxTitle = document.getElementById('lightboxTitle');
-      const lightboxClose = document.getElementById('lightboxClose');
-
-      function openLightbox(src, title) {
-        lightboxImg.src = src;
-        lightboxImg.alt = title;
-        lightboxTitle.textContent = title;
-        lightbox.classList.add('open');
-      }
-
-      function closeLightbox() {
-        lightbox.classList.remove('open');
-        lightboxImg.src = '';
-      }
-
-      document.querySelectorAll('.portfolio-card .zoom-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const card = btn.closest('.portfolio-card');
-          const img = card.querySelector('.card-media img');
-          const title = btn.getAttribute('data-title') || img.alt;
-          openLightbox(img.src, title);
-        });
-      });
-
-      document.querySelectorAll('.gallery-item').forEach((item) => {
-        item.addEventListener('click', () => {
-          const src = item.getAttribute('data-src');
-          const title = item.getAttribute('data-title');
-          openLightbox(src, title);
-        });
-      });
-
-      lightboxClose.addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) {
-          closeLightbox();
-        }
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && lightbox.classList.contains('open')) {
-          closeLightbox();
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
+</div>

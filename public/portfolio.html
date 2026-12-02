@@ -1,274 +1,109 @@
-<!-- ========================================================= -->
-<!-- ABA PORTFÓLIO — CEXM (SUBSTITUIR CONTEÚDO DA ABA)         -->
-<!-- ========================================================= -->
-<div id="aba-portfolio-cexmx-wrapper" class="cexmx-portfolio-scope">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-
+<!-- INÍCIO DO CÓDIGO DA ABA PORTFÓLIO (CEXM) -->
+<div id="cexm-portfolio-container" style="width: 100%; max-width: 1100px; margin: 0 auto; padding: 16px 0; font-family: 'Inter', system-ui, -apple-system, sans-serif;">
   <style>
-    .cexmx-portfolio-scope {
-      --primary: #e13122;
-      --secondary: #12b9e6;
-      --accent: #e63220;
-      --ink-heading: #0F172A;
-      --ink-body: #1E293B;
-      font-family: "Inter", sans-serif;
-      background-color: #CBD5E1;
-      color: var(--ink-body);
-      padding: 24px 12px;
+    #cexm-portfolio-container .cexm-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #141414;
+      border: 1px solid rgba(201, 162, 39, 0.35);
       border-radius: 12px;
+      padding: 14px 20px;
+      margin-bottom: 16px;
+      color: #F5F0E8;
     }
-
-    .cexmx-portfolio-scope * {
-      box-sizing: border-box;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .cexmx-portfolio-scope .font-display {
-      font-family: "Cinzel", Georgia, serif;
-    }
-
-    .cexmx-portfolio-scope .doc-heading {
-      color: var(--primary);
-      font-weight: 800;
-    }
-
-    .cexmx-portfolio-scope .doc-text {
-      color: #1E293B;
-      line-height: 1.65;
-    }
-
-    .cexmx-portfolio-scope .doc-caption {
-      color: #1E293B;
-      font-weight: 600;
-    }
-
-    .cexmx-portfolio-scope .a4-sheet {
-      width: 210mm;
-      max-width: 100%;
-      margin: 0 auto;
-      background: #FFFFFF;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .cexmx-portfolio-scope .a4-cover {
-      min-height: 296mm;
-      background: linear-gradient(150deg, var(--primary) 0%, #0E2B52 55%, var(--secondary) 100%);
+    #cexm-portfolio-container .cexm-toolbar-title {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
+      gap: 2px;
     }
-
-    .cexmx-portfolio-scope .chess-grid-overlay {
-      background-image:
-        linear-gradient(45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.035) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.035) 75%);
-      background-size: 36px 36px;
-      background-position: 0 0, 0 18px, 18px -18px, -18px 0;
+    #cexm-portfolio-container .cexm-toolbar-title strong {
+      font-size: 16px;
+      color: #C9A227;
+      letter-spacing: 0.02em;
     }
-
-    .cexmx-portfolio-scope .section-banner {
-      border-left: 5px solid var(--accent);
-      background: linear-gradient(90deg, rgba(11, 34, 64, 0.07) 0%, rgba(11, 34, 64, 0.01) 100%);
+    #cexm-portfolio-container .cexm-toolbar-title span {
+      font-size: 12px;
+      color: #CBD5E1;
     }
-
-    .cexmx-portfolio-scope .avoid-break,
-    .cexmx-portfolio-scope .photo-frame {
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-
-    .cexmx-portfolio-scope .photo-frame {
-      background-color: #F8FAFC;
-      border: 1.5px solid #CBD5E1;
-      border-radius: 10px;
-      overflow: hidden;
+    #cexm-portfolio-container .cexm-toolbar-actions {
       display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    #cexm-portfolio-container .cexm-btn {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-    }
-
-    .cexmx-portfolio-scope .img-fit-contain {
-      width: 100%;
-      height: auto;
-      max-height: 310px;
-      object-fit: contain;
-      display: block;
-    }
-
-    .cexmx-portfolio-scope .img-fit-cover {
-      width: 100%;
-      height: 245px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .cexmx-portfolio-scope .portrait-fit-contain {
-      width: 100%;
-      height: auto;
-      max-height: 290px;
-      object-fit: contain;
-      background: #F8FAFC;
-      display: block;
-    }
-
-    .cexmx-portfolio-scope .portrait-fit-cover {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      display: block;
-    }
-
-    .cexmx-portfolio-scope .cover-photo-contain {
-      width: 100%;
-      height: 155px;
-      object-fit: contain;
-      background: #FFFFFF;
-      padding: 4px;
-      display: block;
-    }
-
-    .cexmx-portfolio-scope .cover-photo-cover {
-      width: 100%;
-      height: 155px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .cexmx-portfolio-scope .btn-print-float {
-      background: var(--accent);
-      color: #FFFFFF;
-      border: none;
-      padding: 12px 20px;
+      gap: 6px;
+      padding: 10px 16px;
       border-radius: 9999px;
-      font-weight: 800;
       font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
       cursor: pointer;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      border: none;
     }
-
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 12mm;
-      }
-
-      body {
-        background: #FFFFFF !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
-      .cexmx-portfolio-scope {
-        background: #FFFFFF !important;
-        padding: 0 !important;
-        border-radius: 0 !important;
-      }
-
-      .cexmx-portfolio-scope .btn-print-float {
-        display: none !important;
-      }
-
-      .cexmx-portfolio-scope .a4-sheet {
-        width: 100% !important;
-        max-width: 100% !important;
-        box-shadow: none !important;
-        border-radius: 0 !important;
-      }
-
-      .cexmx-portfolio-scope .a4-cover {
-        min-height: 271mm !important;
-        height: 271mm !important;
-        page-break-after: always;
-        break-after: page;
-        border-radius: 0 !important;
-      }
-
-      .cexmx-portfolio-scope .page-break-before {
-        page-break-before: always;
-        break-before: page;
+    #cexm-portfolio-container .cexm-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+    #cexm-portfolio-container .cexm-btn-gold {
+      background: #C9A227;
+      color: #0B1D3A;
+    }
+    #cexm-portfolio-container .cexm-btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      color: #F5F0E8;
+      border: 1px solid rgba(201, 162, 39, 0.45);
+    }
+    #cexm-portfolio-container .cexm-frame-wrapper {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(201, 162, 39, 0.25);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      background: #E2E8F0;
+    }
+    #cexm-portfolio-container iframe {
+      width: 100%;
+      height: 85vh;
+      min-height: 750px;
+      border: none;
+      display: block;
+    }
+    @media (max-width: 640px) {
+      #cexm-portfolio-container iframe {
+        height: 75vh;
+        min-height: 580px;
       }
     }
   </style>
 
-  <div class="flex justify-end mb-4">
-    <button type="button" class="btn-print-float" onclick="window.print()">
-      Imprimir / Salvar PDF
-    </button>
+  <div class="cexm-toolbar">
+    <div class="cexm-toolbar-title">
+      <strong>Portfólio Institucional — CEXM</strong>
+      <span>Clube Escola de Xadrez de Maceió • Documento Oficial</span>
+    </div>
+    <div class="cexm-toolbar-actions">
+      <button type="button" class="cexm-btn cexm-btn-gold" onclick="const frame = document.getElementById('cexmPortfolioFrame'); frame.contentWindow.focus(); frame.contentWindow.print();">
+        🖨️ Imprimir / Salvar PDF
+      </button>
+      <a href="/portfolio-cexm-pronto.html" target="_blank" rel="noopener noreferrer" class="cexm-btn cexm-btn-outline">
+        ⛶ Abrir em Tela Cheia
+      </a>
+    </div>
   </div>
 
-  <div id="portfolioRoot" class="a4-sheet rounded-none sm:rounded-xl overflow-hidden">
-    <!-- ========================================================= -->
-    <!-- COVER PAGE                                                -->
-    <!-- ========================================================= -->
-    <section class="a4-cover chess-grid-overlay text-white p-8 sm:p-14">
-      <!-- Cover Top Bar -->
-      <div class="flex items-center justify-between border-b border-white/25 pb-5">
-        <div class="flex items-center gap-3">
-          <span class="px-3.5 py-1 rounded-full text-xs font-extrabold tracking-widest uppercase" style="background-color: var(--accent); color: #FFFFFF;">
-            Portfólio Institucional
-          </span>
-          <span class="text-xs font-semibold text-white tracking-wider uppercase hidden sm:inline">
-            Maceió • Alagoas • Brasil
-          </span>
-        </div>
-        <div class="text-right text-xs font-bold text-white">
-          Edição Institucional • 2023 – 2026
-        </div>
-      </div>
-
-      <!-- Cover Center Hero -->
-      <div class="my-auto py-8 flex flex-col items-center text-center">
-        <!-- Brand Logo Display -->
-        <div class="mb-7">
-          <div id="defaultCoverLogo" class="w-40 h-40 sm:w-44 sm:h-44 rounded-3xl p-4 flex flex-col items-center justify-center shadow-2xl border-2 hidden" style="background-color: rgba(255,255,255,0.08); border-color: var(--accent);">
-            <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28">
-              <path d="M60 8 L104 24 V60 C104 88 84 106 60 114 C36 106 16 88 16 60 V24 L60 8 Z" fill="#0B2240" stroke="#D4AF37" stroke-width="4"></path>
-              <path d="M42 86 H78 L75 78 H45 L42 86 Z M46 75 H74 L70 58 C76 53 81 45 79 36 C77 29 70 25 63 25 L59 20 L55 26 C47 28 41 36 42 46 C43 51 47 54 52 55 L46 75 Z" fill="#D4AF37"></path>
-              <circle cx="54" cy="37" r="2.5" fill="#0B2240"></circle>
-            </svg>
-            <span class="font-display font-extrabold text-xl tracking-widest mt-1" style="color: var(--accent);">CEXM</span>
-          </div>
-
-          <!-- Substitua o src abaixo pela URL da imagem ou base64 completo do logotipo do CEXM -->
-          <img
-            id="uploadedCoverLogo"
-            src=""
-            alt="Logotipo do Clube Escola de Xadrez de Maceió (CEXM)"
-            class="w-40 h-40 sm:w-44 sm:h-44 rounded-3xl object-contain bg-white/10 p-3 shadow-2xl border-2"
-            style="border-color: var(--accent);"
-          />
-        </div>
-
-        <p class="text-xs sm:text-sm font-bold tracking-[0.25em] uppercase text-white/90 mb-3">
-          Clube Escola de Xadrez de Maceió
-        </p>
-
-        <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-wide leading-tight max-w-2xl mb-4">
-          Portfólio Institucional
-        </h1>
-
-        <p class="text-sm sm:text-base text-white/90 max-w-xl leading-relaxed">
-          Formação cidadã, educação escolar, projetos comunitários e fomento ao xadrez em Maceió e Alagoas.
-        </p>
-      </div>
-
-      <!-- Cover Footer -->
-      <div class="border-t border-white/25 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/85">
-        <span>CEXM • Educação, Cultura e Esporte</span>
-        <span>Maceió — AL</span>
-      </div>
-    </section>
-
-    <!-- Espaço para as demais páginas/seções do portfólio quando você enviar o restante do arquivo -->
+  <div class="cexm-frame-wrapper">
+    <iframe
+      id="cexmPortfolioFrame"
+      src="/portfolio-cexm-pronto.html"
+      title="Portfólio Institucional — Clube Escola de Xadrez de Maceió (CEXM)"
+      loading="lazy">
+    </iframe>
   </div>
 </div>
+<!-- FIM DO CÓDIGO DA ABA PORTFÓLIO (CEXM) -->
